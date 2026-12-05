@@ -29,6 +29,19 @@ Split provenance:
     --n-test -1 (the default) to keep every scenario that survives the filter
     there, since that pool is small.
 
+Deduplication / leakage control:
+  AV2 contains (a) the same scenario stored twice under different IDs (sometimes
+  with positions differing by a few mm, so exact hashing misses them) and (b)
+  overlapping 11 s windows of the same drive. Both are detected from the recording
+  vehicle's own track ("AV"), which every scenario contains: two scenarios overlap
+  iff their AV positions coincide after aligning start times. Overlapping scenarios
+  form a `drive_group`. Then:
+    - one scenario is kept per (drive_group, focal vehicle) inside each split;
+    - train/val drop every drive_group that appears in the raw AV2 val pool (test);
+    - train/val are interleaved so no drive_group spans both.
+  The script asserts no drive_group is shared between splits before exporting.
+  Manifests include drive_group. Raw pools are cached in <output-root>/pools/.
+
 AV2's official `test` split is skipped by default (--n-official-test 0) since
 its future is masked and only scorable via Argoverse's hidden leaderboard;
 pass a positive value only if prepping a real leaderboard submission (output
@@ -38,6 +51,7 @@ set above).
 Usage:
     python filtering.py
     python filtering.py --n-train 12000 --n-val 8000 --n-test -1 --overwrite
+    python filtering.py --overwrite --reuse-pools   # re-split without rescanning raw AV2
 """
 
 import argparse
@@ -53,6 +67,16 @@ DEFAULT_DATA_ROOT = Path("/workspace/workspace/data/av2")
 DEFAULT_OUTPUT_ROOT = Path("/workspace/workspace/filtered_data")
 VEHICLE_LIKE_TYPES = {"vehicle", "bus"}
 VRU_TYPES = {"pedestrian", "cyclist", "motorcyclist"}
+
+# Overlap / duplicate detection (see find_drive_groups)
+AV2_TOTAL_STEPS = 110
+AV2_STEPS_PER_S = 10
+OVERLAP_WINDOW_S = 11.0  # scenarios further apart in time can't share timesteps
+# Same drive => AV paths coincide (~2,660 candidate pairs < 0.1 m, a tail up to ~1 m from
+# timing jitter). Two different vehicles can't be < 1 m apart at the same moment, so 1 m
+# errs toward "same drive", which costs a few scenarios but never leaks.
+AV_MATCH_TOL_M = 1.0
+MIN_SHARED_STEPS = 3
 
 
 def scenario_features(scenario_dir: Path, min_timesteps: int, interaction_radius: float):
@@ -73,6 +97,8 @@ def scenario_features(scenario_dir: Path, min_timesteps: int, interaction_radius
             "position_x",
             "position_y",
             "heading",
+            "start_timestamp",
+            "city",
         ],
     )
     focal_id = df["focal_track_id"].iloc[0]
@@ -108,6 +134,11 @@ def scenario_features(scenario_dir: Path, min_timesteps: int, interaction_radius
         min_agent_distance = float(dist.min())
         num_nearby_agents = int(merged.loc[near, "track_id"].nunique())
 
+    av = df[df["track_id"] == "AV"].sort_values("timestep")
+    av_xy = np.full((AV2_TOTAL_STEPS, 2), np.nan, dtype=np.float32)
+    av = av[av["timestep"] < AV2_TOTAL_STEPS]
+    av_xy[av["timestep"].to_numpy()] = av[["position_x", "position_y"]].to_numpy(dtype=np.float32)
+
     return {
         "scenario_id": scenario_id,
         "curvature_score": curvature_score,
@@ -115,12 +146,18 @@ def scenario_features(scenario_dir: Path, min_timesteps: int, interaction_radius
         "min_agent_distance": min_agent_distance,
         "num_nearby_agents": num_nearby_agents,
         "num_points": len(focal),
+        "focal_track_id": str(focal_id),
+        "city": str(df["city"].iloc[0]),
+        "start_timestamp": float(df["start_timestamp"].iloc[0]),
+        "_av_xy": av_xy,  # popped by scan_split; used for overlap detection
     }
 
 
-def rank_split(split_dir: Path, min_timesteps: int, interaction_radius: float, workers: int):
+def scan_split(split_dir: Path, min_timesteps: int, interaction_radius: float, workers: int):
+    """Features for every scenario in split_dir that survives the filter, plus the
+    recording vehicle's (AV) track per scenario: (df, {scenario_id: [110, 2] array})."""
     scenario_dirs = [d for d in split_dir.iterdir() if d.is_dir()]
-    results = []
+    results, av_tracks = [], {}
     with ProcessPoolExecutor(max_workers=workers) as pool:
         futures = [
             pool.submit(scenario_features, d, min_timesteps, interaction_radius)
@@ -129,14 +166,123 @@ def rank_split(split_dir: Path, min_timesteps: int, interaction_radius: float, w
         for f in tqdm(futures, desc=f"scanning {split_dir.name}", unit="scenario"):
             r = f.result()
             if r is not None:
+                av_tracks[r["scenario_id"]] = r.pop("_av_xy")
                 results.append(r)
+    return pd.DataFrame(results), av_tracks
 
-    df = pd.DataFrame(results)
-    if df.empty:
-        return df
+
+def load_or_scan_pool(
+    split_dir: Path, pool_csv: Path, reuse: bool, min_timesteps: int, interaction_radius: float, workers: int
+):
+    """Scanning ~200k raw scenarios takes a few minutes, so the surviving pool's
+    features (pool_csv) and AV tracks (same name, .npz) are saved and can be reused
+    with --reuse-pools (only valid if --min-timesteps / --interaction-radius are unchanged)."""
+    av_npz = pool_csv.with_suffix(".av_tracks.npz")
+    if reuse and pool_csv.exists() and av_npz.exists():
+        print(f"reusing scanned pool {pool_csv}")
+        with np.load(av_npz) as z:
+            return pd.read_csv(pool_csv, dtype={"focal_track_id": str}), {k: z[k] for k in z.files}
+    df, av_tracks = scan_split(split_dir, min_timesteps, interaction_radius, workers)
+    pool_csv.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(pool_csv, index=False)
+    np.savez_compressed(av_npz, **av_tracks)
+    return df, av_tracks
+
+
+def find_drive_groups(df: pd.DataFrame, av_tracks: dict) -> np.ndarray:
+    """Group scenarios that come from the same drive at overlapping times.
+
+    AV2 contains (a) the same scenario stored twice under different IDs, sometimes
+    with positions differing by a few mm, and (b) overlapping 11 s windows of one
+    drive, where one scenario's future is another's history. Both leak information
+    if split across train/val/test. Every scenario contains the recording vehicle's
+    track ("AV"); two scenarios overlap iff, after shifting by their start-time
+    difference, their AV positions coincide (median < AV_MATCH_TOL_M over at least
+    MIN_SHARED_STEPS shared timesteps). Overlapping scenarios are joined
+    transitively (union-find); returns a group id per row of df.
+    """
+    parent = np.arange(len(df))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    ids = df["scenario_id"].to_numpy()
+    for _, g in df.groupby("city"):
+        g = g.sort_values("start_timestamp")
+        rows = g.index.to_numpy()
+        ts = g["start_timestamp"].to_numpy() / 1e9  # ns -> s
+        for a in range(len(g)):
+            av_a = av_tracks[ids[rows[a]]]
+            b = a + 1
+            while b < len(g) and ts[b] - ts[a] < OVERLAP_WINDOW_S:
+                # Start times aren't on the 0.1 s grid, so compare at the exact offset:
+                # B's step j happens at A's (fractional) step j + shift; interpolate A there.
+                shift = (ts[b] - ts[a]) * AV2_STEPS_PER_S
+                j = np.arange(AV2_TOTAL_STEPS)
+                pos = j + shift
+                ok = pos <= AV2_TOTAL_STEPS - 1
+                if ok.sum() >= MIN_SHARED_STEPS:
+                    av_b = av_tracks[ids[rows[b]]]
+                    a_x = np.interp(pos[ok], j, av_a[:, 0], left=np.nan, right=np.nan)
+                    a_y = np.interp(pos[ok], j, av_a[:, 1], left=np.nan, right=np.nan)
+                    d = np.hypot(a_x - av_b[ok, 0], a_y - av_b[ok, 1])
+                    d = d[~np.isnan(d)]
+                    if len(d) >= MIN_SHARED_STEPS and np.median(d) < AV_MATCH_TOL_M:
+                        parent[find(rows[a])] = find(rows[b])
+                b += 1
+    return np.array([find(i) for i in range(len(df))])
+
+
+def add_ranks(df: pd.DataFrame):
+    """Percentile ranks within the (already deduplicated) pool."""
+    df = df.copy()
     df["curvature_rank"] = df["curvature_score"].rank(pct=True)
     df["interaction_rank"] = df["interaction_score"].rank(pct=True)
     return df
+
+
+def collapse_duplicates(df: pd.DataFrame, name: str, exclude_groups: set = frozenset()):
+    """Drop rows whose drive_group is in exclude_groups (overlaps the test set), then keep
+    one scenario per (drive_group, focal vehicle): the same vehicle in the same drive at
+    overlapping times is the same sample. Different focal vehicles of one drive are kept,
+    since they're in the same split anyway."""
+    n0 = len(df)
+    cross = df["drive_group"].isin(exclude_groups)
+    df = df[~cross]
+    n1 = len(df)
+    df = df.drop_duplicates(["drive_group", "focal_track_id"], keep="first")
+    print(
+        f"{name}: {n0} survivors -> dropped {int(cross.sum())} overlapping the test set, "
+        f"{n1 - len(df)} duplicates/overlapping windows of the same vehicle -> {len(df)} kept"
+    )
+    return df
+
+
+def group_aware_interleave(df_sorted: pd.DataFrame, n_a: int, n_b: int):
+    """interleave_split, then move whole drive groups so no group spans both subsets.
+
+    A conflicting group goes entirely to the subset holding its best-ranked member.
+    Sizes are then restored by moving the lowest-ranked single-member groups across.
+    """
+    a, b = interleave_split(df_sorted, n_a, n_b)
+    pool = pd.concat([a.assign(_side="a"), b.assign(_side="b")]).sort_values("combined_score", ascending=False)
+    first_side = pool.groupby("drive_group")["_side"].first()
+    pool["_side"] = pool["drive_group"].map(first_side)
+
+    sizes = pool.groupby("drive_group")["drive_group"].transform("size")
+    for _ in range(len(pool)):
+        n_side_a = int((pool["_side"] == "a").sum())
+        if n_side_a == n_a:
+            break
+        src, dst = ("a", "b") if n_side_a > n_a else ("b", "a")
+        movable = pool[(pool["_side"] == src) & (sizes == 1)]
+        pool.loc[movable.index[-1], "_side"] = dst  # lowest-ranked singleton
+    a = pool[pool["_side"] == "a"].drop(columns="_side")
+    b = pool[pool["_side"] == "b"].drop(columns="_side")
+    return a, b
 
 
 def add_combined_score(df: pd.DataFrame, curvature_weight: float, interaction_weight: float):
@@ -199,51 +345,9 @@ def export_scenarios(
     )
 
 
-def run_train_val_split(
+def run_main_splits(
     n_train: int,
     n_val: int,
-    data_root: Path,
-    output_root: Path,
-    min_timesteps: int,
-    interaction_radius: float,
-    curvature_weight: float,
-    interaction_weight: float,
-    workers: int,
-    link: bool,
-    overwrite: bool,
-):
-    """train and val are both carved (disjoint, score-interleaved) from the raw
-    AV2 `train` split, since it's the only pool large enough to hold both after
-    the strict vehicle-only / no-VRU filter."""
-    if n_train <= 0 and n_val <= 0:
-        print("skip train/val: both n_train and n_val are 0")
-        return
-
-    split_dir = data_root / "train"
-    if not split_dir.exists():
-        print(f"skip train/val: {split_dir} does not exist")
-        return
-
-    ranked = rank_split(split_dir, min_timesteps, interaction_radius, workers)
-    if ranked.empty:
-        print("skip train/val: no usable scenarios found")
-        return
-    if len(ranked) < n_train + n_val:
-        print(
-            f"warning: only {len(ranked)} scenarios survived the filter, "
-            f"fewer than requested n_train+n_val={n_train + n_val}"
-        )
-
-    ranked = add_combined_score(ranked, curvature_weight, interaction_weight)
-    train_subset, val_subset = interleave_split(ranked, n_train, n_val)
-
-    if n_train > 0:
-        export_scenarios(train_subset, split_dir, output_root / "train", "train_manifest.csv", link, overwrite)
-    if n_val > 0:
-        export_scenarios(val_subset, split_dir, output_root / "val", "val_manifest.csv", link, overwrite)
-
-
-def run_test_split(
     n_test: int,
     data_root: Path,
     output_root: Path,
@@ -254,28 +358,79 @@ def run_test_split(
     workers: int,
     link: bool,
     overwrite: bool,
+    reuse_pools: bool,
+    dry_run: bool = False,
 ):
-    """test is carved from the raw AV2 `val` split (full labeled futures), kept
-    disjoint from train/val since it comes from an entirely different raw pool.
-    n_test <= 0 means "keep every scenario that survives the filter" (that pool
-    is small after the strict no-VRU filter, so there's usually nothing to trim)."""
-    if n_test == 0:
-        print("skip test: n_test=0")
-        return
+    """Build train/val/test with no duplicate scenarios inside or across splits.
 
-    split_dir = data_root / "val"
-    if not split_dir.exists():
-        print(f"skip test: {split_dir} does not exist")
-        return
+    - test comes from the raw AV2 `val` split (full labeled futures). Duplicates
+      inside it are collapsed to one copy. n_test <= 0 keeps every unique survivor.
+    - train and val are carved (disjoint, score-interleaved) from the raw AV2 `train`
+      split, after removing (a) every scenario that duplicates one in the test pool
+      and (b) internal duplicates. Deduplicating *before* interleaving matters:
+      duplicates have identical scores, sit next to each other in the ranking, and
+      interleaving would otherwise put one copy in train and the other in val.
+    """
+    test_dir, trainval_dir = data_root / "val", data_root / "train"
+    pools_dir = output_root / "pools"
 
-    ranked = rank_split(split_dir, min_timesteps, interaction_radius, workers)
-    if ranked.empty:
-        print("skip test: no usable scenarios found")
-        return
+    # --- scan both raw pools and group overlapping scenarios across them ----------
+    test_pool, test_av = load_or_scan_pool(
+        test_dir, pools_dir / "raw_val_pool.csv", reuse_pools, min_timesteps, interaction_radius, workers
+    )
+    tv_pool, tv_av = load_or_scan_pool(
+        trainval_dir, pools_dir / "raw_train_pool.csv", reuse_pools, min_timesteps, interaction_radius, workers
+    )
+    both = pd.concat([test_pool.assign(_pool="test"), tv_pool.assign(_pool="trainval")], ignore_index=True)
+    both["drive_group"] = find_drive_groups(both, {**test_av, **tv_av})
+    test_pool = both[both["_pool"] == "test"].drop(columns="_pool")
+    tv_pool = both[both["_pool"] == "trainval"].drop(columns="_pool")
 
-    ranked = add_combined_score(ranked, curvature_weight, interaction_weight)
-    selected = ranked if n_test < 0 else ranked.head(n_test)
-    export_scenarios(selected, split_dir, output_root / "test", "test_manifest.csv", link, overwrite)
+    # --- test (raw AV2 val): all unique survivors --------------------------------
+    test_ranked = add_combined_score(add_ranks(test_pool), curvature_weight, interaction_weight)
+    test_ranked = collapse_duplicates(test_ranked, "test pool (raw AV2 val)")
+    test_sel = test_ranked if n_test < 0 else test_ranked.head(n_test)
+
+    # --- train/val (raw AV2 train), minus anything overlapping the test pool ------
+    # Exclude groups of the whole test *pool*, not only the selected test rows, so
+    # train/val never share a drive with raw AV2 val.
+    tv_ranked = add_combined_score(add_ranks(tv_pool), curvature_weight, interaction_weight)
+    tv_ranked = collapse_duplicates(
+        tv_ranked, "train/val pool (raw AV2 train)", exclude_groups=set(test_pool["drive_group"])
+    )
+    tv_ranked = add_combined_score(add_ranks(tv_ranked), curvature_weight, interaction_weight)
+    if len(tv_ranked) < n_train + n_val:
+        print(
+            f"warning: only {len(tv_ranked)} unique scenarios available, "
+            f"fewer than requested n_train+n_val={n_train + n_val}"
+        )
+    train_sel, val_sel = group_aware_interleave(tv_ranked, n_train, n_val)
+
+    # --- verify, then export -------------------------------------------------------
+    splits = {"train": train_sel, "val": val_sel, "test": test_sel}
+    for name, sel in splits.items():
+        assert sel["scenario_id"].is_unique, f"duplicate scenario_id inside {name}"
+        assert not sel.duplicated(["drive_group", "focal_track_id"]).any(), f"duplicate sample inside {name}"
+    names = list(splits)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            shared = set(splits[a]["drive_group"]) & set(splits[b]["drive_group"])
+            assert not shared, f"{len(shared)} drives shared between {a} and {b}"
+    assert len(train_sel) == n_train and len(val_sel) == n_val, "train/val sizes changed"
+    print(
+        f"verified: no duplicate or overlapping scenarios across splits "
+        f"(train {len(train_sel)}, val {len(val_sel)}, test {len(test_sel)})"
+    )
+    if dry_run:
+        print("dry run: nothing exported")
+        return splits
+
+    if n_train > 0:
+        export_scenarios(train_sel, trainval_dir, output_root / "train", "train_manifest.csv", link, overwrite)
+    if n_val > 0:
+        export_scenarios(val_sel, trainval_dir, output_root / "val", "val_manifest.csv", link, overwrite)
+    if n_test != 0:
+        export_scenarios(test_sel, test_dir, output_root / "test", "test_manifest.csv", link, overwrite)
 
 
 def run_official_test(
@@ -299,12 +454,14 @@ def run_official_test(
         print(f"skip official_test: {split_dir} does not exist")
         return
 
-    ranked = rank_split(split_dir, min_timesteps, interaction_radius, workers)
-    if ranked.empty:
+    pool, av_tracks = scan_split(split_dir, min_timesteps, interaction_radius, workers)
+    if pool.empty:
         print("skip official_test: no usable scenarios found")
         return
 
-    ranked = add_combined_score(ranked, curvature_weight, interaction_weight)
+    pool["drive_group"] = find_drive_groups(pool, av_tracks)
+    ranked = add_combined_score(add_ranks(pool), curvature_weight, interaction_weight)
+    ranked = collapse_duplicates(ranked, "official_test")
     selected = ranked.head(n_select)
     export_scenarios(selected, split_dir, output_root / "official_test", "official_test_manifest.csv", link, overwrite)
 
@@ -344,23 +501,18 @@ def main():
         action="store_true",
         help="wipe existing output dir before exporting",
     )
+    parser.add_argument(
+        "--reuse-pools",
+        action="store_true",
+        help="reuse <output-root>/pools/*.csv from a previous scan instead of rescanning raw AV2 "
+        "(only valid if --min-timesteps / --interaction-radius are unchanged)",
+    )
+    parser.add_argument("--dry-run", action="store_true", help="build and verify the splits, but export nothing")
     args = parser.parse_args()
 
-    run_train_val_split(
+    run_main_splits(
         n_train=args.n_train,
         n_val=args.n_val,
-        data_root=args.data_root,
-        output_root=args.output_root,
-        min_timesteps=args.min_timesteps,
-        interaction_radius=args.interaction_radius,
-        curvature_weight=args.curvature_weight,
-        interaction_weight=args.interaction_weight,
-        workers=args.workers,
-        link=args.link,
-        overwrite=args.overwrite,
-    )
-
-    run_test_split(
         n_test=args.n_test,
         data_root=args.data_root,
         output_root=args.output_root,
@@ -371,7 +523,11 @@ def main():
         workers=args.workers,
         link=args.link,
         overwrite=args.overwrite,
+        reuse_pools=args.reuse_pools,
+        dry_run=args.dry_run,
     )
+    if args.dry_run:
+        return
 
     run_official_test(
         n_select=args.n_official_test,

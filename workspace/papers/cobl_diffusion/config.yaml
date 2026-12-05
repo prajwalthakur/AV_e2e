@@ -1,0 +1,19 @@
+# CoBL-Diffusion (Mizuta & Leung, arXiv 2406.05309) — data settings for the backbone check.
+# Only the data section is used so far; model/diffusion/guidance come later.
+
+data:
+  dataset: eth_ucy
+  # Paper: "trained using the ETH pedestrian dataset", evaluated on a UCY scene.
+  # Closest standard leave-one-out setup: hold out UCY "univ" (students001/003).
+  # NOTE: train_loo for univ still contains UCY zara scenes; revisit when reproducing.
+  dataset_options: {holdout: univ}
+  # CoBL plans 8 s trajectories from a start to a goal. ETH/UCY dt = 0.4 s -> 20 future steps.
+  # 0.4 s of history (1 past step + now) gives the start state and its velocity.
+  history_sec: 0.4
+  future_sec: 8.0
+  neighbor_radius: 10.0   # metres; obstacles considered by the CBF
+  batch_size: 8
+
+check:
+  n_plot: 8               # scenes per split in the PNG grid
+  seed: 0

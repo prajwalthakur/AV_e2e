@@ -81,13 +81,21 @@ matching `*_manifest.csv` with per-scenario scores):
 
 | split | scenarios | source |
 |---|---|---|
-| train | 12,000 | score-interleaved subset of raw AV2 `train` (vehicle-only, no-VRU pool of 36,940) |
-| val   | 8,000  | disjoint score-interleaved remainder of the same raw AV2 `train` pool |
-| test  | 4,538 (all survivors) | entire raw AV2 `val` pool (vehicle-only, no-VRU), kept as a wholly separate held-out set |
+| train | 12,000 | score-interleaved subset of raw AV2 `train` (vehicle-only, no-VRU pool of 36,940 → 34,625 after deduplication) |
+| val   | 8,000  | disjoint score-interleaved remainder of the same raw AV2 `train` pool, sharing no drive with train |
+| test  | 4,518 (all unique survivors) | entire raw AV2 `val` pool (vehicle-only, no-VRU; 4,538 before deduplication), kept as a wholly separate held-out set |
 
-train/val being drawn from the same raw AV2 split is fine here since AV2
-scenarios are independent driving logs, not sequential — the score-interleaved
-split still keeps them disjoint (no scenario appears in both).
+**Deduplication (2026-11-15).** AV2 scenarios are *not* all independent. Some
+scenarios are stored twice under different IDs, sometimes with positions differing
+by a few millimetres. Others are overlapping 11 s windows of the same drive, where
+one scenario's future is another's history. Our first selection had 736 such
+duplicate groups split across train/val/test, which is data leakage.
+`filtering.py` now detects scenarios from the same drive at overlapping times by
+aligning the recording vehicle's (`AV`) track. It keeps one scenario per drive and
+focal vehicle, removes from train/val every drive that also appears in the test pool,
+and keeps each drive within a single split. Two independent checks confirm no overlap
+across splits. Train and val were refilled to full size from the deduplicated pool,
+and their score distributions are essentially unchanged.
 
 ## TODO (next steps, with reasoning)
 

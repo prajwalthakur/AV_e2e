@@ -38,11 +38,19 @@ def render_scenario(scenario_dir: Path, out_path: Path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("scenario_dir", type=Path, help="path to a scenario directory, e.g. filtered_data/train/<id>")
-    parser.add_argument("--out", type=Path, default=None, help="output mp4 path (default: <scenario_dir>.mp4 next to the scenario dir)")
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="output mp4 path (default: results/scenario_renders/<split>/<id>.mp4). "
+        "Never write renders inside a split folder: loaders treat every entry there as a scenario.",
+    )
     args = parser.parse_args()
 
     scenario_dir = args.scenario_dir.resolve()
-    out_path = args.out or scenario_dir.parent / f"{scenario_dir.name}.mp4"
+    out_path = args.out or (
+        Path(__file__).resolve().parent / "results" / "scenario_renders" / scenario_dir.parent.name / f"{scenario_dir.name}.mp4"
+    )
     render_scenario(scenario_dir, out_path)
 
 

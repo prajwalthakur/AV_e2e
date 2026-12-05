@@ -3,7 +3,12 @@ workspace/data/*
 workspace/filtered_data/*
 !workspace/data/.gitkeep
 !workspace/filtered_data/.gitkeep
+/workspace/project_docs
 
+*.dill
+*.pkl
+*.feather
+*.mp4
 # Prerequisites
 *.d
 
