@@ -1,0 +1,163 @@
+12 settings, 39 episodes in common
+
+setting                  reached      collided collision_steps min_clearance time_vs_human        mean_v        abs_dv        abs_dw w_flips_per_s  at_acc_limit
+dra_w0_cr0_cw4             0.923         0.513         1.846        -0.008         0.759         0.783         0.615         2.467         1.506         0.790
+dra_w0_cr1_cw4             0.923         0.513         1.821        -0.008         0.805         0.788         0.614         2.454         1.331         0.729
+dra_w5_cr0_cw100           0.821         0.462         1.769         0.066         0.792         0.723         0.613         2.098         1.253         0.649
+dra_w5_cr0_cw20            0.923         0.487         2.000         0.010         0.800         0.746         0.597         2.097         1.121         0.648
+dra_w5_cr0_cw4             0.821         0.538         1.872        -0.022         0.802         0.719         0.581         2.057         1.025         0.652
+dra_w5_cr1_cw4             0.846         0.538         1.641        -0.015         0.767         0.758         0.469         1.618         0.996         0.178
+dra_w7_cr0_cw4             0.949         0.590         2.385        -0.017         0.872         0.747         0.540         1.790         0.991         0.547
+dra_w7_cr1_cw4             0.949         0.590         2.205        -0.054         0.814         0.749         0.412         1.261         0.859         0.138
+vanilla_w0_cr0_cw4         0.923         0.385         1.897         0.117         0.689         0.834         0.504         2.444         1.563         0.738
+vanilla_w5_cr0_cw4         0.949         0.436         1.692         0.067         0.677         0.841         0.449         1.724         1.112         0.484
+vanilla_w5_cr1_cw4         0.949         0.462         1.333         0.073         0.683         0.856         0.343         1.208         0.759         0.067
+vanilla_w7_cr0_cw4         0.923         0.385         2.026         0.152         0.656         0.829         0.425         1.410         1.075         0.360
+
+setting                viol_frac   viol_weight       wviol_v       wviol_w  avg_excess_v  avg_excess_w  smooth_chg_v  smooth_chg_w      clamp0_v      clamp0_w   plan_cp_max      solve_ms
+dra_w0_cr0_cw4             0.913         0.951         0.436         0.052         1.368         1.046         0.000         0.000         0.548         0.418         0.281       129.792
+dra_w0_cr1_cw4             0.938         0.962         0.466         0.089         0.403         0.198         0.000         0.000         0.061         0.013         0.239       136.493
+dra_w5_cr0_cw100           0.911         0.899         0.286         0.022         1.304         0.983         1.053         1.337         0.303         0.143         0.277       136.987
+dra_w5_cr0_cw20            0.922         0.935         0.428         0.044         1.365         1.047         1.051         1.349         0.321         0.158         0.297       136.618
+dra_w5_cr0_cw4             0.930         0.960         0.461         0.066         1.388         1.127         1.067         1.378         0.332         0.162         0.306       131.937
+dra_w5_cr1_cw4             0.943         0.955         0.517         0.073         0.432         0.170         0.122         0.378         0.051         0.010         0.254       131.202
+dra_w7_cr0_cw4             0.944         0.969         0.507         0.069         1.414         1.121         1.286         1.653         0.263         0.075         0.334       129.922
+dra_w7_cr1_cw4             0.941         0.960         0.530         0.063         0.436         0.149         0.161         0.500         0.054         0.003         0.271       136.673
+vanilla_w0_cr0_cw4         0.920         0.960         0.412         0.049         0.958         0.519         0.000         0.000         0.442         0.291           nan       113.633
+vanilla_w5_cr0_cw4         0.934         0.962         0.419         0.054         0.978         0.560         0.710         0.913         0.312         0.073           nan       118.391
+vanilla_w5_cr1_cw4         0.936         0.964         0.461         0.054         0.318         0.068         0.087         0.273         0.057         0.005           nan       108.088
+vanilla_w7_cr0_cw4         0.940         0.962         0.417         0.070         0.958         0.568         0.852         1.085         0.256         0.026           nan       115.069
+
+Paired differences (A - B), mean [95% bootstrap CI] over common episodes
+
+  collided
+    dra_w7_cr0_cw4     - dra_w5_cr0_cw4        +0.051 [  -0.103,   +0.205]
+    dra_w5_cr0_cw4     - dra_w0_cr0_cw4        +0.026 [  -0.103,   +0.154]
+    dra_w7_cr1_cw4     - dra_w5_cr1_cw4        +0.051 [  -0.128,   +0.231]
+    dra_w5_cr1_cw4     - dra_w0_cr1_cw4        +0.026 [  -0.103,   +0.154]
+    dra_w5_cr1_cw4     - dra_w5_cr0_cw4        +0.000 [  -0.154,   +0.154]
+    dra_w5_cr0_cw20    - dra_w5_cr0_cw4        -0.051 [  -0.205,   +0.103]
+    dra_w5_cr0_cw100   - dra_w5_cr0_cw4        -0.077 [  -0.231,   +0.077]
+    vanilla_w7_cr0_cw4 - vanilla_w5_cr0_cw4    -0.051 [  -0.179,   +0.077]
+    vanilla_w5_cr0_cw4 - vanilla_w0_cr0_cw4    +0.051 [  -0.077,   +0.179]
+    vanilla_w5_cr1_cw4 - vanilla_w5_cr0_cw4    +0.026 [  -0.128,   +0.179]
+
+  collision_steps
+    dra_w7_cr0_cw4     - dra_w5_cr0_cw4        +0.513 [  -0.615,   +1.872]
+    dra_w5_cr0_cw4     - dra_w0_cr0_cw4        +0.026 [  -0.590,   +0.667]
+    dra_w7_cr1_cw4     - dra_w5_cr1_cw4        +0.564 [  -0.154,   +1.333]
+    dra_w5_cr1_cw4     - dra_w0_cr1_cw4        -0.179 [  -0.872,   +0.462]
+    dra_w5_cr1_cw4     - dra_w5_cr0_cw4        -0.231 [  -0.846,   +0.282]
+    dra_w5_cr0_cw20    - dra_w5_cr0_cw4        +0.128 [  -0.641,   +0.872]
+    dra_w5_cr0_cw100   - dra_w5_cr0_cw4        -0.103 [  -0.897,   +0.615]
+    vanilla_w7_cr0_cw4 - vanilla_w5_cr0_cw4    +0.333 [  -0.256,   +1.128]
+    vanilla_w5_cr0_cw4 - vanilla_w0_cr0_cw4    -0.205 [  -1.000,   +0.333]
+    vanilla_w5_cr1_cw4 - vanilla_w5_cr0_cw4    -0.359 [  -1.513,   +0.462]
+
+  reached
+    dra_w7_cr0_cw4     - dra_w5_cr0_cw4        +0.128 [  +0.026,   +0.231]
+    dra_w5_cr0_cw4     - dra_w0_cr0_cw4        -0.103 [  -0.205,   -0.026]
+    dra_w7_cr1_cw4     - dra_w5_cr1_cw4        +0.103 [  +0.000,   +0.231]
+    dra_w5_cr1_cw4     - dra_w0_cr1_cw4        -0.077 [  -0.179,   +0.026]
+    dra_w5_cr1_cw4     - dra_w5_cr0_cw4        +0.026 [  -0.077,   +0.128]
+    dra_w5_cr0_cw20    - dra_w5_cr0_cw4        +0.103 [  +0.000,   +0.231]
+    dra_w5_cr0_cw100   - dra_w5_cr0_cw4        +0.000 [  -0.128,   +0.128]
+    vanilla_w7_cr0_cw4 - vanilla_w5_cr0_cw4    -0.026 [  -0.077,   +0.000]
+    vanilla_w5_cr0_cw4 - vanilla_w0_cr0_cw4    +0.026 [  +0.000,   +0.077]
+    vanilla_w5_cr1_cw4 - vanilla_w5_cr0_cw4    +0.000 [  -0.077,   +0.077]
+
+  time_vs_human
+    dra_w7_cr0_cw4     - dra_w5_cr0_cw4        +0.027 [  -0.081,   +0.145]
+    dra_w5_cr0_cw4     - dra_w0_cr0_cw4        +0.062 [  -0.007,   +0.145]
+    dra_w7_cr1_cw4     - dra_w5_cr1_cw4        -0.015 [  -0.079,   +0.053]
+    dra_w5_cr1_cw4     - dra_w0_cr1_cw4        -0.016 [  -0.088,   +0.051]
+    dra_w5_cr1_cw4     - dra_w5_cr0_cw4        -0.038 [  -0.132,   +0.051]
+    dra_w5_cr0_cw20    - dra_w5_cr0_cw4        -0.037 [  -0.099,   +0.015]
+    dra_w5_cr0_cw100   - dra_w5_cr0_cw4        -0.038 [  -0.111,   +0.026]
+    vanilla_w7_cr0_cw4 - vanilla_w5_cr0_cw4    -0.014 [  -0.059,   +0.025]
+    vanilla_w5_cr0_cw4 - vanilla_w0_cr0_cw4    -0.019 [  -0.065,   +0.026]
+    vanilla_w5_cr1_cw4 - vanilla_w5_cr0_cw4    +0.007 [  -0.034,   +0.045]
+
+  abs_dv
+    dra_w7_cr0_cw4     - dra_w5_cr0_cw4        -0.041 [  -0.083,   +0.000]
+    dra_w5_cr0_cw4     - dra_w0_cr0_cw4        -0.034 [  -0.075,   +0.007]
+    dra_w7_cr1_cw4     - dra_w5_cr1_cw4        -0.057 [  -0.087,   -0.027]
+    dra_w5_cr1_cw4     - dra_w0_cr1_cw4        -0.145 [  -0.176,   -0.112]
+    dra_w5_cr1_cw4     - dra_w5_cr0_cw4        -0.112 [  -0.145,   -0.076]
+    dra_w5_cr0_cw20    - dra_w5_cr0_cw4        +0.016 [  -0.017,   +0.050]
+    dra_w5_cr0_cw100   - dra_w5_cr0_cw4        +0.032 [  -0.013,   +0.076]
+    vanilla_w7_cr0_cw4 - vanilla_w5_cr0_cw4    -0.024 [  -0.057,   +0.012]
+    vanilla_w5_cr0_cw4 - vanilla_w0_cr0_cw4    -0.055 [  -0.092,   -0.021]
+    vanilla_w5_cr1_cw4 - vanilla_w5_cr0_cw4    -0.106 [  -0.136,   -0.077]
+
+  abs_dw
+    dra_w7_cr0_cw4     - dra_w5_cr0_cw4        -0.267 [  -0.355,   -0.181]
+    dra_w5_cr0_cw4     - dra_w0_cr0_cw4        -0.410 [  -0.498,   -0.333]
+    dra_w7_cr1_cw4     - dra_w5_cr1_cw4        -0.357 [  -0.417,   -0.297]
+    dra_w5_cr1_cw4     - dra_w0_cr1_cw4        -0.836 [  -0.917,   -0.762]
+    dra_w5_cr1_cw4     - dra_w5_cr0_cw4        -0.439 [  -0.501,   -0.378]
+    dra_w5_cr0_cw20    - dra_w5_cr0_cw4        +0.040 [  -0.029,   +0.111]
+    dra_w5_cr0_cw100   - dra_w5_cr0_cw4        +0.041 [  -0.025,   +0.106]
+    vanilla_w7_cr0_cw4 - vanilla_w5_cr0_cw4    -0.315 [  -0.414,   -0.210]
+    vanilla_w5_cr0_cw4 - vanilla_w0_cr0_cw4    -0.720 [  -0.824,   -0.622]
+    vanilla_w5_cr1_cw4 - vanilla_w5_cr0_cw4    -0.516 [  -0.603,   -0.429]
+
+  w_flips_per_s
+    dra_w7_cr0_cw4     - dra_w5_cr0_cw4        -0.033 [  -0.137,   +0.064]
+    dra_w5_cr0_cw4     - dra_w0_cr0_cw4        -0.482 [  -0.625,   -0.334]
+    dra_w7_cr1_cw4     - dra_w5_cr1_cw4        -0.138 [  -0.250,   -0.019]
+    dra_w5_cr1_cw4     - dra_w0_cr1_cw4        -0.334 [  -0.501,   -0.158]
+    dra_w5_cr1_cw4     - dra_w5_cr0_cw4        -0.028 [  -0.140,   +0.092]
+    dra_w5_cr0_cw20    - dra_w5_cr0_cw4        +0.097 [  -0.018,   +0.217]
+    dra_w5_cr0_cw100   - dra_w5_cr0_cw4        +0.228 [  +0.106,   +0.349]
+    vanilla_w7_cr0_cw4 - vanilla_w5_cr0_cw4    -0.037 [  -0.163,   +0.090]
+    vanilla_w5_cr0_cw4 - vanilla_w0_cr0_cw4    -0.451 [  -0.584,   -0.323]
+    vanilla_w5_cr1_cw4 - vanilla_w5_cr0_cw4    -0.353 [  -0.456,   -0.255]
+
+  at_acc_limit
+    dra_w7_cr0_cw4     - dra_w5_cr0_cw4        -0.105 [  -0.142,   -0.069]
+    dra_w5_cr0_cw4     - dra_w0_cr0_cw4        -0.138 [  -0.166,   -0.108]
+    dra_w7_cr1_cw4     - dra_w5_cr1_cw4        -0.040 [  -0.056,   -0.023]
+    dra_w5_cr1_cw4     - dra_w0_cr1_cw4        -0.551 [  -0.581,   -0.521]
+    dra_w5_cr1_cw4     - dra_w5_cr0_cw4        -0.474 [  -0.501,   -0.448]
+    dra_w5_cr0_cw20    - dra_w5_cr0_cw4        -0.005 [  -0.037,   +0.028]
+    dra_w5_cr0_cw100   - dra_w5_cr0_cw4        -0.003 [  -0.039,   +0.031]
+    vanilla_w7_cr0_cw4 - vanilla_w5_cr0_cw4    -0.124 [  -0.158,   -0.087]
+    vanilla_w5_cr0_cw4 - vanilla_w0_cr0_cw4    -0.254 [  -0.288,   -0.218]
+    vanilla_w5_cr1_cw4 - vanilla_w5_cr0_cw4    -0.417 [  -0.452,   -0.381]
+
+  clamp0_v
+    dra_w7_cr0_cw4     - dra_w5_cr0_cw4        -0.069 [  -0.086,   -0.053]
+    dra_w5_cr0_cw4     - dra_w0_cr0_cw4        -0.215 [  -0.239,   -0.192]
+    dra_w7_cr1_cw4     - dra_w5_cr1_cw4        +0.003 [  -0.006,   +0.011]
+    dra_w5_cr1_cw4     - dra_w0_cr1_cw4        -0.010 [  -0.017,   -0.003]
+    dra_w5_cr1_cw4     - dra_w5_cr0_cw4        -0.281 [  -0.295,   -0.269]
+    dra_w5_cr0_cw20    - dra_w5_cr0_cw4        -0.012 [  -0.027,   +0.004]
+    dra_w5_cr0_cw100   - dra_w5_cr0_cw4        -0.030 [  -0.049,   -0.010]
+    vanilla_w7_cr0_cw4 - vanilla_w5_cr0_cw4    -0.057 [  -0.076,   -0.038]
+    vanilla_w5_cr0_cw4 - vanilla_w0_cr0_cw4    -0.130 [  -0.150,   -0.109]
+    vanilla_w5_cr1_cw4 - vanilla_w5_cr0_cw4    -0.255 [  -0.272,   -0.238]
+
+  clamp0_w
+    dra_w7_cr0_cw4     - dra_w5_cr0_cw4        -0.087 [  -0.103,   -0.071]
+    dra_w5_cr0_cw4     - dra_w0_cr0_cw4        -0.256 [  -0.286,   -0.226]
+    dra_w7_cr1_cw4     - dra_w5_cr1_cw4        -0.007 [  -0.011,   -0.004]
+    dra_w5_cr1_cw4     - dra_w0_cr1_cw4        -0.003 [  -0.010,   +0.004]
+    dra_w5_cr1_cw4     - dra_w5_cr0_cw4        -0.152 [  -0.168,   -0.135]
+    dra_w5_cr0_cw20    - dra_w5_cr0_cw4        -0.004 [  -0.022,   +0.014]
+    dra_w5_cr0_cw100   - dra_w5_cr0_cw4        -0.019 [  -0.041,   +0.003]
+    vanilla_w7_cr0_cw4 - vanilla_w5_cr0_cw4    -0.048 [  -0.059,   -0.037]
+    vanilla_w5_cr0_cw4 - vanilla_w0_cr0_cw4    -0.218 [  -0.245,   -0.191]
+    vanilla_w5_cr1_cw4 - vanilla_w5_cr0_cw4    -0.068 [  -0.080,   -0.056]
+
+  viol_weight
+    dra_w7_cr0_cw4     - dra_w5_cr0_cw4        +0.009 [  -0.002,   +0.021]
+    dra_w5_cr0_cw4     - dra_w0_cr0_cw4        +0.010 [  -0.000,   +0.021]
+    dra_w7_cr1_cw4     - dra_w5_cr1_cw4        +0.005 [  -0.008,   +0.018]
+    dra_w5_cr1_cw4     - dra_w0_cr1_cw4        -0.007 [  -0.020,   +0.006]
+    dra_w5_cr1_cw4     - dra_w5_cr0_cw4        -0.005 [  -0.020,   +0.009]
+    dra_w5_cr0_cw20    - dra_w5_cr0_cw4        -0.025 [  -0.040,   -0.012]
+    dra_w5_cr0_cw100   - dra_w5_cr0_cw4        -0.062 [  -0.081,   -0.042]
+    vanilla_w7_cr0_cw4 - vanilla_w5_cr0_cw4    +0.001 [  -0.010,   +0.010]
+    vanilla_w5_cr0_cw4 - vanilla_w0_cr0_cw4    +0.001 [  -0.007,   +0.010]
+    vanilla_w5_cr1_cw4 - vanilla_w5_cr0_cw4    +0.003 [  -0.006,   +0.012]

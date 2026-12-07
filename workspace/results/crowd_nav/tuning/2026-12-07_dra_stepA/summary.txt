@@ -1,0 +1,72 @@
+80 episodes; min_clearance = median, others = mean; all_risky = share of solves where every rollout is risky
+
+run                            reached        collided collision_steps   min_clearance   time_vs_human          abs_dw       all_risky        solve_ms
+vanilla_base                     0.938           0.400           2.788           0.100           0.800           1.235             nan         108.062
+dra_thr0.2_hard50                0.925           0.475           2.212           0.008           0.779           1.309           0.318         129.141
+dra_thr0.2_hard10000             0.800           0.550           2.575          -0.030           0.823           1.362           0.272         357.362
+dra_thr0.2_hard2000              0.800           0.550           2.575          -0.030           0.823           1.362           0.272         357.370
+dra_thr0.2_hard500               0.800           0.550           2.575          -0.030           0.823           1.362           0.272         357.582
+
+Paired differences vs dra_thr0.2_hard50 (mean [95% CI]); * = CI excludes 0
+  collided
+    vanilla_base             -0.075 [  -0.175,   +0.013]
+    dra_thr0.2_hard10000     +0.075 [  -0.025,   +0.175]
+    dra_thr0.2_hard2000      +0.075 [  -0.025,   +0.175]
+    dra_thr0.2_hard500       +0.075 [  -0.025,   +0.175]
+  collision_steps
+    vanilla_base             +0.575 [  -0.325,   +1.663]
+    dra_thr0.2_hard10000     +0.362 [  -0.138,   +0.900]
+    dra_thr0.2_hard2000      +0.362 [  -0.138,   +0.900]
+    dra_thr0.2_hard500       +0.362 [  -0.138,   +0.900]
+  reached
+    vanilla_base             +0.013 [  -0.062,   +0.087]
+    dra_thr0.2_hard10000     -0.125 [  -0.200,   -0.050] *
+    dra_thr0.2_hard2000      -0.125 [  -0.200,   -0.050] *
+    dra_thr0.2_hard500       -0.125 [  -0.200,   -0.050] *
+  min_clearance
+    vanilla_base             +0.054 [  +0.016,   +0.094] *
+    dra_thr0.2_hard10000     -0.021 [  -0.064,   +0.018]
+    dra_thr0.2_hard2000      -0.021 [  -0.064,   +0.018]
+    dra_thr0.2_hard500       -0.021 [  -0.064,   +0.018]
+  time_vs_human
+    vanilla_base             +0.015 [  -0.046,   +0.078]
+    dra_thr0.2_hard10000     +0.066 [  +0.012,   +0.129] *
+    dra_thr0.2_hard2000      +0.066 [  +0.012,   +0.129] *
+    dra_thr0.2_hard500       +0.066 [  +0.012,   +0.129] *
+  abs_dw
+    vanilla_base             -0.075 [  -0.143,   -0.009] *
+    dra_thr0.2_hard10000     +0.053 [  +0.017,   +0.090] *
+    dra_thr0.2_hard2000      +0.052 [  +0.017,   +0.090] *
+    dra_thr0.2_hard500       +0.052 [  +0.017,   +0.090] *
+
+Paired differences vs vanilla_base (mean [95% CI]); * = CI excludes 0
+  collided
+    dra_thr0.2_hard50        +0.075 [  -0.013,   +0.175]
+    dra_thr0.2_hard10000     +0.150 [  +0.050,   +0.250] *
+    dra_thr0.2_hard2000      +0.150 [  +0.050,   +0.250] *
+    dra_thr0.2_hard500       +0.150 [  +0.050,   +0.250] *
+  collision_steps
+    dra_thr0.2_hard50        -0.575 [  -1.663,   +0.325]
+    dra_thr0.2_hard10000     -0.212 [  -1.512,   +0.875]
+    dra_thr0.2_hard2000      -0.212 [  -1.512,   +0.875]
+    dra_thr0.2_hard500       -0.212 [  -1.512,   +0.875]
+  reached
+    dra_thr0.2_hard50        -0.013 [  -0.087,   +0.062]
+    dra_thr0.2_hard10000     -0.138 [  -0.225,   -0.050] *
+    dra_thr0.2_hard2000      -0.138 [  -0.225,   -0.050] *
+    dra_thr0.2_hard500       -0.138 [  -0.225,   -0.050] *
+  min_clearance
+    dra_thr0.2_hard50        -0.054 [  -0.094,   -0.016] *
+    dra_thr0.2_hard10000     -0.076 [  -0.121,   -0.033] *
+    dra_thr0.2_hard2000      -0.076 [  -0.121,   -0.033] *
+    dra_thr0.2_hard500       -0.076 [  -0.121,   -0.033] *
+  time_vs_human
+    dra_thr0.2_hard50        -0.015 [  -0.078,   +0.046]
+    dra_thr0.2_hard10000     +0.036 [  -0.031,   +0.103]
+    dra_thr0.2_hard2000      +0.036 [  -0.031,   +0.103]
+    dra_thr0.2_hard500       +0.036 [  -0.031,   +0.103]
+  abs_dw
+    dra_thr0.2_hard50        +0.075 [  +0.009,   +0.143] *
+    dra_thr0.2_hard10000     +0.127 [  +0.070,   +0.184] *
+    dra_thr0.2_hard2000      +0.127 [  +0.069,   +0.184] *
+    dra_thr0.2_hard500       +0.127 [  +0.069,   +0.184] *

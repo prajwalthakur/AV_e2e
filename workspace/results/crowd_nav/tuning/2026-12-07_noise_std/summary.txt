@@ -1,0 +1,163 @@
+12 settings, 39 episodes in common
+
+setting                   reached      collided collision_steps min_clearance time_vs_human        mean_v        abs_dv        abs_dw w_flips_per_s  at_acc_limit
+dra_sv0.2_sw0.5             0.897         0.410         1.359         0.056         0.822         0.748         0.393         1.343         0.879         0.093
+dra_sv0.2_sw1.0             0.821         0.385         1.128         0.068         0.756         0.758         0.419         1.613         1.034         0.135
+dra_sv0.4_sw0.5             0.923         0.487         2.077         0.048         0.816         0.754         0.430         1.376         0.969         0.117
+dra_sv0.4_sw1.0             0.897         0.462         1.821         0.027         0.841         0.742         0.415         1.605         1.022         0.149
+dra_sv0.8_sw0.5             0.974         0.564         2.154        -0.036         0.870         0.731         0.438         1.371         0.895         0.129
+dra_sv0.8_sw1.0             0.846         0.538         1.641        -0.015         0.767         0.758         0.469         1.618         0.996         0.178
+vanilla_sv0.2_sw0.5         0.897         0.487         2.205         0.019         0.707         0.787         0.310         0.834         0.658         0.038
+vanilla_sv0.2_sw1.0         0.949         0.410         1.872         0.066         0.802         0.794         0.300         1.106         0.699         0.047
+vanilla_sv0.4_sw0.5         0.923         0.436         2.077         0.098         0.703         0.804         0.318         0.863         0.599         0.040
+vanilla_sv0.4_sw1.0         0.923         0.359         1.410         0.098         0.716         0.806         0.328         1.117         0.762         0.070
+vanilla_sv0.8_sw0.5         0.923         0.436         2.000         0.098         0.688         0.854         0.331         0.928         0.689         0.049
+vanilla_sv0.8_sw1.0         0.949         0.462         1.333         0.073         0.683         0.856         0.343         1.208         0.759         0.067
+
+setting                 viol_frac   viol_weight       wviol_v       wviol_w  avg_excess_v  avg_excess_w  smooth_chg_v  smooth_chg_w      clamp0_v      clamp0_w   plan_cp_max      solve_ms
+dra_sv0.2_sw0.5             0.918         0.909         0.173         0.020         0.216         0.064         0.108         0.332         0.035         0.003         0.275       125.555
+dra_sv0.2_sw1.0             0.937         0.917         0.144         0.060         0.190         0.141         0.107         0.370         0.029         0.012         0.248       125.092
+dra_sv0.4_sw0.5             0.922         0.928         0.330         0.033         0.333         0.093         0.117         0.340         0.045         0.004         0.261       125.179
+dra_sv0.4_sw1.0             0.947         0.945         0.310         0.077         0.318         0.172         0.118         0.380         0.048         0.015         0.250       125.119
+dra_sv0.8_sw0.5             0.919         0.947         0.594         0.033         0.478         0.090         0.121         0.341         0.059         0.007         0.290       126.353
+dra_sv0.8_sw1.0             0.943         0.955         0.517         0.073         0.432         0.170         0.122         0.378         0.051         0.010         0.254       126.854
+vanilla_sv0.2_sw0.5         0.900         0.900         0.154         0.013         0.121         0.016         0.054         0.170         0.035         0.003           nan       107.983
+vanilla_sv0.2_sw1.0         0.938         0.938         0.142         0.078         0.124         0.094         0.063         0.219         0.034         0.019           nan       108.046
+vanilla_sv0.4_sw0.5         0.920         0.942         0.332         0.017         0.234         0.020         0.069         0.204         0.055         0.001           nan       112.140
+vanilla_sv0.4_sw1.0         0.941         0.953         0.299         0.047         0.223         0.048         0.077         0.245         0.049         0.005           nan       111.167
+vanilla_sv0.8_sw0.5         0.908         0.952         0.500         0.017         0.332         0.024         0.081         0.227         0.062         0.003           nan       108.835
+vanilla_sv0.8_sw1.0         0.936         0.964         0.461         0.054         0.318         0.068         0.087         0.273         0.057         0.005           nan       107.086
+
+Paired differences (A - B), mean [95% bootstrap CI] over common episodes
+
+  collided
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.128 [  -0.282,   +0.026]
+    dra_sv0.2_sw1.0     - dra_sv0.8_sw1.0        -0.154 [  -0.333,   +0.000]
+    dra_sv0.4_sw0.5     - dra_sv0.8_sw1.0        -0.051 [  -0.205,   +0.103]
+    dra_sv0.4_sw1.0     - dra_sv0.8_sw1.0        -0.077 [  -0.282,   +0.128]
+    dra_sv0.8_sw0.5     - dra_sv0.8_sw1.0        +0.026 [  -0.154,   +0.179]
+    vanilla_sv0.2_sw0.5 - vanilla_sv0.8_sw1.0    +0.026 [  -0.128,   +0.179]
+    vanilla_sv0.2_sw1.0 - vanilla_sv0.8_sw1.0    -0.051 [  -0.231,   +0.128]
+    vanilla_sv0.4_sw0.5 - vanilla_sv0.8_sw1.0    -0.026 [  -0.154,   +0.103]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.103 [  -0.256,   +0.051]
+    vanilla_sv0.8_sw0.5 - vanilla_sv0.8_sw1.0    -0.026 [  -0.154,   +0.103]
+
+  collision_steps
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.282 [  -0.872,   +0.282]
+    dra_sv0.2_sw1.0     - dra_sv0.8_sw1.0        -0.513 [  -1.179,   +0.103]
+    dra_sv0.4_sw0.5     - dra_sv0.8_sw1.0        +0.436 [  -0.333,   +1.282]
+    dra_sv0.4_sw1.0     - dra_sv0.8_sw1.0        +0.179 [  -0.641,   +1.051]
+    dra_sv0.8_sw0.5     - dra_sv0.8_sw1.0        +0.513 [  -0.103,   +1.154]
+    vanilla_sv0.2_sw0.5 - vanilla_sv0.8_sw1.0    +0.872 [  -0.051,   +1.974]
+    vanilla_sv0.2_sw1.0 - vanilla_sv0.8_sw1.0    +0.538 [  -0.282,   +1.538]
+    vanilla_sv0.4_sw0.5 - vanilla_sv0.8_sw1.0    +0.744 [  -0.154,   +1.821]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    +0.077 [  -0.538,   +0.692]
+    vanilla_sv0.8_sw0.5 - vanilla_sv0.8_sw1.0    +0.667 [  -0.436,   +2.437]
+
+  reached
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        +0.051 [  -0.077,   +0.179]
+    dra_sv0.2_sw1.0     - dra_sv0.8_sw1.0        -0.026 [  -0.128,   +0.077]
+    dra_sv0.4_sw0.5     - dra_sv0.8_sw1.0        +0.077 [  -0.051,   +0.205]
+    dra_sv0.4_sw1.0     - dra_sv0.8_sw1.0        +0.051 [  -0.077,   +0.179]
+    dra_sv0.8_sw0.5     - dra_sv0.8_sw1.0        +0.128 [  +0.026,   +0.231]
+    vanilla_sv0.2_sw0.5 - vanilla_sv0.8_sw1.0    -0.051 [  -0.128,   +0.000]
+    vanilla_sv0.2_sw1.0 - vanilla_sv0.8_sw1.0    +0.000 [  -0.077,   +0.077]
+    vanilla_sv0.4_sw0.5 - vanilla_sv0.8_sw1.0    -0.026 [  -0.077,   +0.000]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.026 [  -0.077,   +0.000]
+    vanilla_sv0.8_sw0.5 - vanilla_sv0.8_sw1.0    -0.026 [  -0.077,   +0.000]
+
+  time_vs_human
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        +0.015 [  -0.046,   +0.081]
+    dra_sv0.2_sw1.0     - dra_sv0.8_sw1.0        +0.012 [  -0.056,   +0.080]
+    dra_sv0.4_sw0.5     - dra_sv0.8_sw1.0        +0.015 [  -0.037,   +0.068]
+    dra_sv0.4_sw1.0     - dra_sv0.8_sw1.0        +0.071 [  -0.011,   +0.167]
+    dra_sv0.8_sw0.5     - dra_sv0.8_sw1.0        +0.071 [  -0.033,   +0.185]
+    vanilla_sv0.2_sw0.5 - vanilla_sv0.8_sw1.0    +0.038 [  -0.013,   +0.093]
+    vanilla_sv0.2_sw1.0 - vanilla_sv0.8_sw1.0    +0.124 [  +0.066,   +0.189]
+    vanilla_sv0.4_sw0.5 - vanilla_sv0.8_sw1.0    +0.025 [  -0.019,   +0.070]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    +0.038 [  -0.000,   +0.083]
+    vanilla_sv0.8_sw0.5 - vanilla_sv0.8_sw1.0    +0.011 [  -0.025,   +0.051]
+
+  abs_dv
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.076 [  -0.109,   -0.044]
+    dra_sv0.2_sw1.0     - dra_sv0.8_sw1.0        -0.050 [  -0.082,   -0.018]
+    dra_sv0.4_sw0.5     - dra_sv0.8_sw1.0        -0.040 [  -0.068,   -0.011]
+    dra_sv0.4_sw1.0     - dra_sv0.8_sw1.0        -0.054 [  -0.088,   -0.020]
+    dra_sv0.8_sw0.5     - dra_sv0.8_sw1.0        -0.031 [  -0.069,   +0.005]
+    vanilla_sv0.2_sw0.5 - vanilla_sv0.8_sw1.0    -0.033 [  -0.054,   -0.011]
+    vanilla_sv0.2_sw1.0 - vanilla_sv0.8_sw1.0    -0.043 [  -0.065,   -0.021]
+    vanilla_sv0.4_sw0.5 - vanilla_sv0.8_sw1.0    -0.025 [  -0.049,   -0.005]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.015 [  -0.041,   +0.007]
+    vanilla_sv0.8_sw0.5 - vanilla_sv0.8_sw1.0    -0.012 [  -0.036,   +0.008]
+
+  abs_dw
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.275 [  -0.358,   -0.189]
+    dra_sv0.2_sw1.0     - dra_sv0.8_sw1.0        -0.005 [  -0.080,   +0.067]
+    dra_sv0.4_sw0.5     - dra_sv0.8_sw1.0        -0.242 [  -0.310,   -0.170]
+    dra_sv0.4_sw1.0     - dra_sv0.8_sw1.0        -0.013 [  -0.081,   +0.061]
+    dra_sv0.8_sw0.5     - dra_sv0.8_sw1.0        -0.247 [  -0.308,   -0.187]
+    vanilla_sv0.2_sw0.5 - vanilla_sv0.8_sw1.0    -0.374 [  -0.448,   -0.300]
+    vanilla_sv0.2_sw1.0 - vanilla_sv0.8_sw1.0    -0.103 [  -0.193,   -0.008]
+    vanilla_sv0.4_sw0.5 - vanilla_sv0.8_sw1.0    -0.345 [  -0.407,   -0.285]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.091 [  -0.157,   -0.022]
+    vanilla_sv0.8_sw0.5 - vanilla_sv0.8_sw1.0    -0.280 [  -0.346,   -0.214]
+
+  w_flips_per_s
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.118 [  -0.218,   -0.013]
+    dra_sv0.2_sw1.0     - dra_sv0.8_sw1.0        +0.038 [  -0.094,   +0.166]
+    dra_sv0.4_sw0.5     - dra_sv0.8_sw1.0        -0.028 [  -0.162,   +0.094]
+    dra_sv0.4_sw1.0     - dra_sv0.8_sw1.0        +0.026 [  -0.126,   +0.173]
+    dra_sv0.8_sw0.5     - dra_sv0.8_sw1.0        -0.101 [  -0.230,   +0.030]
+    vanilla_sv0.2_sw0.5 - vanilla_sv0.8_sw1.0    -0.101 [  -0.207,   +0.007]
+    vanilla_sv0.2_sw1.0 - vanilla_sv0.8_sw1.0    -0.060 [  -0.153,   +0.035]
+    vanilla_sv0.4_sw0.5 - vanilla_sv0.8_sw1.0    -0.160 [  -0.219,   -0.098]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    +0.003 [  -0.088,   +0.091]
+    vanilla_sv0.8_sw0.5 - vanilla_sv0.8_sw1.0    -0.070 [  -0.161,   +0.021]
+
+  at_acc_limit
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.085 [  -0.104,   -0.067]
+    dra_sv0.2_sw1.0     - dra_sv0.8_sw1.0        -0.043 [  -0.067,   -0.018]
+    dra_sv0.4_sw0.5     - dra_sv0.8_sw1.0        -0.062 [  -0.083,   -0.040]
+    dra_sv0.4_sw1.0     - dra_sv0.8_sw1.0        -0.029 [  -0.055,   -0.004]
+    dra_sv0.8_sw0.5     - dra_sv0.8_sw1.0        -0.049 [  -0.073,   -0.025]
+    vanilla_sv0.2_sw0.5 - vanilla_sv0.8_sw1.0    -0.029 [  -0.052,   -0.007]
+    vanilla_sv0.2_sw1.0 - vanilla_sv0.8_sw1.0    -0.020 [  -0.046,   +0.003]
+    vanilla_sv0.4_sw0.5 - vanilla_sv0.8_sw1.0    -0.028 [  -0.042,   -0.013]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    +0.003 [  -0.015,   +0.021]
+    vanilla_sv0.8_sw0.5 - vanilla_sv0.8_sw1.0    -0.019 [  -0.041,   +0.002]
+
+  clamp0_v
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.016 [  -0.024,   -0.008]
+    dra_sv0.2_sw1.0     - dra_sv0.8_sw1.0        -0.022 [  -0.031,   -0.014]
+    dra_sv0.4_sw0.5     - dra_sv0.8_sw1.0        -0.006 [  -0.014,   +0.001]
+    dra_sv0.4_sw1.0     - dra_sv0.8_sw1.0        -0.003 [  -0.012,   +0.005]
+    dra_sv0.8_sw0.5     - dra_sv0.8_sw1.0        +0.008 [  -0.001,   +0.018]
+    vanilla_sv0.2_sw0.5 - vanilla_sv0.8_sw1.0    -0.022 [  -0.029,   -0.015]
+    vanilla_sv0.2_sw1.0 - vanilla_sv0.8_sw1.0    -0.023 [  -0.030,   -0.016]
+    vanilla_sv0.4_sw0.5 - vanilla_sv0.8_sw1.0    -0.003 [  -0.009,   +0.005]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.008 [  -0.014,   -0.001]
+    vanilla_sv0.8_sw0.5 - vanilla_sv0.8_sw1.0    +0.005 [  -0.002,   +0.013]
+
+  clamp0_w
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.007 [  -0.011,   -0.004]
+    dra_sv0.2_sw1.0     - dra_sv0.8_sw1.0        +0.002 [  -0.004,   +0.010]
+    dra_sv0.4_sw0.5     - dra_sv0.8_sw1.0        -0.006 [  -0.010,   -0.002]
+    dra_sv0.4_sw1.0     - dra_sv0.8_sw1.0        +0.004 [  -0.003,   +0.013]
+    dra_sv0.8_sw0.5     - dra_sv0.8_sw1.0        -0.004 [  -0.009,   +0.001]
+    vanilla_sv0.2_sw0.5 - vanilla_sv0.8_sw1.0    -0.002 [  -0.006,   +0.001]
+    vanilla_sv0.2_sw1.0 - vanilla_sv0.8_sw1.0    +0.014 [  +0.002,   +0.028]
+    vanilla_sv0.4_sw0.5 - vanilla_sv0.8_sw1.0    -0.004 [  -0.008,   -0.002]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.001 [  -0.006,   +0.004]
+    vanilla_sv0.8_sw0.5 - vanilla_sv0.8_sw1.0    -0.002 [  -0.005,   +0.001]
+
+  viol_weight
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.046 [  -0.069,   -0.023]
+    dra_sv0.2_sw1.0     - dra_sv0.8_sw1.0        -0.038 [  -0.062,   -0.017]
+    dra_sv0.4_sw0.5     - dra_sv0.8_sw1.0        -0.027 [  -0.050,   -0.007]
+    dra_sv0.4_sw1.0     - dra_sv0.8_sw1.0        -0.010 [  -0.033,   +0.008]
+    dra_sv0.8_sw0.5     - dra_sv0.8_sw1.0        -0.007 [  -0.033,   +0.013]
+    vanilla_sv0.2_sw0.5 - vanilla_sv0.8_sw1.0    -0.065 [  -0.089,   -0.042]
+    vanilla_sv0.2_sw1.0 - vanilla_sv0.8_sw1.0    -0.026 [  -0.048,   -0.007]
+    vanilla_sv0.4_sw0.5 - vanilla_sv0.8_sw1.0    -0.022 [  -0.034,   -0.010]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.011 [  -0.026,   +0.004]
+    vanilla_sv0.8_sw0.5 - vanilla_sv0.8_sw1.0    -0.012 [  -0.023,   -0.002]

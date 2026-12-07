@@ -1,0 +1,104 @@
+80 episodes; min_clearance = median, others = mean; all_risky = share of solves where every rollout is risky
+
+run                                reached        collided collision_steps   min_clearance   time_vs_human          abs_dw       all_risky        solve_ms
+vanilla_base                         0.938           0.400           2.788           0.100           0.800           1.235             nan         108.062
+dra_g0.8_soft100                     0.975           0.388           1.625           0.092           0.656           1.318           0.372         470.961
+dra_g0.7_soft100                     1.000           0.450           1.900           0.089           0.633           1.328           0.399         423.001
+dra_g0.8_soft100_seed1               0.988           0.450           1.837           0.042           0.676           1.320           0.391         418.166
+dra_g0.8_soft100_temp1               0.988           0.400           1.762           0.081           0.651           1.179           0.383         296.483
+dra_g0.8_soft100_temp5               0.963           0.525           2.362          -0.013           0.690           0.756           0.394         279.260
+dra_g0.8_soft200                     0.975           0.400           2.062           0.065           0.750           1.320           0.380         398.445
+dra_g0.8_soft50                      0.988           0.438           2.000           0.083           0.625           1.302           0.404         422.022
+vanilla_base_seed1                   0.875           0.450           3.750           0.086           0.816           1.206             nan         122.081
+
+Paired differences A - B (mean [95% CI]); * = CI excludes 0
+  collided
+    dra_g0.8_soft100         - vanilla_base           -0.013 [  -0.113,   +0.087]
+    dra_g0.7_soft100         - vanilla_base           +0.050 [  -0.050,   +0.150]
+    dra_g0.8_soft100_seed1   - vanilla_base_seed1     +0.000 [  -0.113,   +0.113]
+    dra_g0.8_soft100_temp1   - vanilla_base           +0.000 [  -0.100,   +0.087]
+    dra_g0.8_soft100_temp5   - vanilla_base           +0.125 [  +0.037,   +0.212] *
+    dra_g0.8_soft200         - vanilla_base           +0.000 [  -0.100,   +0.100]
+    dra_g0.8_soft50          - vanilla_base           +0.037 [  -0.062,   +0.138]
+    dra_g0.7_soft100         - dra_g0.8_soft100       +0.062 [  -0.013,   +0.138]
+    dra_g0.8_soft100_seed1   - dra_g0.8_soft100       +0.062 [  -0.025,   +0.150]
+    dra_g0.8_soft100_temp1   - dra_g0.8_soft100       +0.013 [  -0.050,   +0.075]
+    dra_g0.8_soft100_temp5   - dra_g0.8_soft100       +0.138 [  +0.062,   +0.212] *
+    dra_g0.8_soft200         - dra_g0.8_soft100       +0.013 [  -0.075,   +0.087]
+    dra_g0.8_soft50          - dra_g0.8_soft100       +0.050 [  +0.013,   +0.100] *
+    vanilla_base_seed1       - vanilla_base           +0.050 [  -0.025,   +0.125]
+  collision_steps
+    dra_g0.8_soft100         - vanilla_base           -1.163 [  -2.462,   -0.163] *
+    dra_g0.7_soft100         - vanilla_base           -0.887 [  -2.112,   +0.087]
+    dra_g0.8_soft100_seed1   - vanilla_base_seed1     -1.913 [  -3.388,   -0.637] *
+    dra_g0.8_soft100_temp1   - vanilla_base           -1.025 [  -2.300,   -0.037] *
+    dra_g0.8_soft100_temp5   - vanilla_base           -0.425 [  -1.550,   +0.475]
+    dra_g0.8_soft200         - vanilla_base           -0.725 [  -1.875,   +0.175]
+    dra_g0.8_soft50          - vanilla_base           -0.787 [  -1.988,   +0.188]
+    dra_g0.7_soft100         - dra_g0.8_soft100       +0.275 [  -0.113,   +0.662]
+    dra_g0.8_soft100_seed1   - dra_g0.8_soft100       +0.212 [  -0.138,   +0.562]
+    dra_g0.8_soft100_temp1   - dra_g0.8_soft100       +0.138 [  -0.150,   +0.463]
+    dra_g0.8_soft100_temp5   - dra_g0.8_soft100       +0.738 [  +0.312,   +1.250] *
+    dra_g0.8_soft200         - dra_g0.8_soft100       +0.438 [  -0.013,   +0.925]
+    dra_g0.8_soft50          - dra_g0.8_soft100       +0.375 [  +0.125,   +0.662] *
+    vanilla_base_seed1       - vanilla_base           +0.963 [  +0.100,   +2.038] *
+  reached
+    dra_g0.8_soft100         - vanilla_base           +0.037 [  -0.013,   +0.100]
+    dra_g0.7_soft100         - vanilla_base           +0.062 [  +0.013,   +0.125] *
+    dra_g0.8_soft100_seed1   - vanilla_base_seed1     +0.113 [  +0.050,   +0.188] *
+    dra_g0.8_soft100_temp1   - vanilla_base           +0.050 [  +0.013,   +0.100] *
+    dra_g0.8_soft100_temp5   - vanilla_base           +0.025 [  -0.037,   +0.087]
+    dra_g0.8_soft200         - vanilla_base           +0.037 [  -0.013,   +0.100]
+    dra_g0.8_soft50          - vanilla_base           +0.050 [  +0.013,   +0.100] *
+    dra_g0.7_soft100         - dra_g0.8_soft100       +0.025 [  +0.000,   +0.062]
+    dra_g0.8_soft100_seed1   - dra_g0.8_soft100       +0.013 [  +0.000,   +0.037]
+    dra_g0.8_soft100_temp1   - dra_g0.8_soft100       +0.013 [  +0.000,   +0.037]
+    dra_g0.8_soft100_temp5   - dra_g0.8_soft100       -0.013 [  -0.050,   +0.025]
+    dra_g0.8_soft200         - dra_g0.8_soft100       +0.000 [  -0.037,   +0.037]
+    dra_g0.8_soft50          - dra_g0.8_soft100       +0.013 [  +0.000,   +0.037]
+    vanilla_base_seed1       - vanilla_base           -0.062 [  -0.125,   +0.000]
+  min_clearance
+    dra_g0.8_soft100         - vanilla_base           -0.003 [  -0.043,   +0.039]
+    dra_g0.7_soft100         - vanilla_base           -0.024 [  -0.071,   +0.023]
+    dra_g0.8_soft100_seed1   - vanilla_base_seed1     -0.017 [  -0.065,   +0.027]
+    dra_g0.8_soft100_temp1   - vanilla_base           -0.006 [  -0.045,   +0.034]
+    dra_g0.8_soft100_temp5   - vanilla_base           -0.036 [  -0.077,   +0.004]
+    dra_g0.8_soft200         - vanilla_base           -0.005 [  -0.046,   +0.037]
+    dra_g0.8_soft50          - vanilla_base           -0.025 [  -0.071,   +0.022]
+    dra_g0.7_soft100         - dra_g0.8_soft100       -0.021 [  -0.051,   +0.008]
+    dra_g0.8_soft100_seed1   - dra_g0.8_soft100       -0.025 [  -0.063,   +0.008]
+    dra_g0.8_soft100_temp1   - dra_g0.8_soft100       -0.004 [  -0.029,   +0.021]
+    dra_g0.8_soft100_temp5   - dra_g0.8_soft100       -0.033 [  -0.061,   -0.007] *
+    dra_g0.8_soft200         - dra_g0.8_soft100       -0.002 [  -0.036,   +0.031]
+    dra_g0.8_soft50          - dra_g0.8_soft100       -0.022 [  -0.047,   +0.002]
+    vanilla_base_seed1       - vanilla_base           -0.011 [  -0.041,   +0.018]
+  time_vs_human
+    dra_g0.8_soft100         - vanilla_base           -0.143 [  -0.201,   -0.091] *
+    dra_g0.7_soft100         - vanilla_base           -0.185 [  -0.244,   -0.131] *
+    dra_g0.8_soft100_seed1   - vanilla_base_seed1     -0.154 [  -0.222,   -0.094] *
+    dra_g0.8_soft100_temp1   - vanilla_base           -0.153 [  -0.209,   -0.104] *
+    dra_g0.8_soft100_temp5   - vanilla_base           -0.119 [  -0.175,   -0.067] *
+    dra_g0.8_soft200         - vanilla_base           -0.066 [  -0.115,   -0.020] *
+    dra_g0.8_soft50          - vanilla_base           -0.178 [  -0.235,   -0.126] *
+    dra_g0.7_soft100         - dra_g0.8_soft100       -0.041 [  -0.067,   -0.018] *
+    dra_g0.8_soft100_seed1   - dra_g0.8_soft100       +0.015 [  -0.003,   +0.035]
+    dra_g0.8_soft100_temp1   - dra_g0.8_soft100       -0.007 [  -0.024,   +0.006]
+    dra_g0.8_soft100_temp5   - dra_g0.8_soft100       +0.040 [  +0.008,   +0.081] *
+    dra_g0.8_soft200         - dra_g0.8_soft100       +0.087 [  +0.051,   +0.127] *
+    dra_g0.8_soft50          - dra_g0.8_soft100       -0.033 [  -0.056,   -0.013] *
+    vanilla_base_seed1       - vanilla_base           +0.024 [  -0.009,   +0.062]
+  abs_dw
+    dra_g0.8_soft100         - vanilla_base           +0.084 [  +0.018,   +0.149] *
+    dra_g0.7_soft100         - vanilla_base           +0.093 [  +0.027,   +0.161] *
+    dra_g0.8_soft100_seed1   - vanilla_base_seed1     +0.114 [  +0.054,   +0.175] *
+    dra_g0.8_soft100_temp1   - vanilla_base           -0.056 [  -0.118,   +0.010]
+    dra_g0.8_soft100_temp5   - vanilla_base           -0.479 [  -0.541,   -0.417] *
+    dra_g0.8_soft200         - vanilla_base           +0.085 [  +0.030,   +0.141] *
+    dra_g0.8_soft50          - vanilla_base           +0.068 [  -0.002,   +0.137]
+    dra_g0.7_soft100         - dra_g0.8_soft100       +0.010 [  -0.041,   +0.063]
+    dra_g0.8_soft100_seed1   - dra_g0.8_soft100       +0.002 [  -0.044,   +0.045]
+    dra_g0.8_soft100_temp1   - dra_g0.8_soft100       -0.139 [  -0.185,   -0.096] *
+    dra_g0.8_soft100_temp5   - dra_g0.8_soft100       -0.563 [  -0.612,   -0.514] *
+    dra_g0.8_soft200         - dra_g0.8_soft100       +0.002 [  -0.048,   +0.053]
+    dra_g0.8_soft50          - dra_g0.8_soft100       -0.016 [  -0.063,   +0.029]
+    vanilla_base_seed1       - vanilla_base           -0.029 [  -0.073,   +0.016]

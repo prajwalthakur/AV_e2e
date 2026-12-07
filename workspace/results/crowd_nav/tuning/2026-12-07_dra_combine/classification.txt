@@ -1,0 +1,24 @@
+
+dra_sum: 80 episodes, 37 with a collision, 56 collision events, 238 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          38    190    0.29    2.3       nan
+  unforeseen        0      0
+  late              2      4    1.08    0.5      1.00
+  trapped          11     30    0.70    3.4      0.99
+  accepted          5     14    0.83    3.4      0.47
+
+dra_sum_seed1: 80 episodes, 36 with a collision, 51 collision events, 180 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          26    116    0.33    1.6       nan
+  unforeseen        0      0
+  late              3      9    0.84    0.4      1.00
+  trapped          14     33    0.75    3.2      0.98
+  accepted          8     22    1.03    3.6      0.64
+
+dra_union_seed1: 80 episodes, 39 with a collision, 48 collision events, 154 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          26     89    0.44    1.6       nan
+  unforeseen        0      0
+  late              2      6    0.66    0.5      1.00
+  trapped          14     38    0.88    3.0      0.99
+  accepted          6     21    0.79    3.6      0.38

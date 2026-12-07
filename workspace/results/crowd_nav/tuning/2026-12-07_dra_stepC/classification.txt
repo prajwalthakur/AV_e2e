@@ -1,0 +1,57 @@
+
+dra_g0.8_soft100_seed1: 80 episodes, 36 with a collision, 48 collision events, 147 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          20     65    0.36    1.1       nan
+  unforeseen        0      0
+  late              2      7    0.66    0.5      1.00
+  trapped          16     43    0.82    3.0      0.99
+  accepted         10     32    0.78    3.3      0.40
+
+vanilla_base_seed1: 80 episodes, 36 with a collision, 52 collision events, 300 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          42    278    0.13    nan       nan
+  unforeseen        0      0
+  late              0      0
+  trapped           0      0
+  accepted          0      0
+  active           10     22    0.95    nan       nan
+
+dra_g0.8_soft100_temp1: 80 episodes, 32 with a collision, 41 collision events, 141 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          20     85    0.31    1.1       nan
+  unforeseen        0      0
+  late              1      1    0.93    0.6      1.00
+  trapped          13     36    0.85    3.3      0.99
+  accepted          7     19    0.86    3.2      0.60
+
+dra_g0.8_soft100_temp5: 80 episodes, 42 with a collision, 61 collision events, 189 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          27     96    0.33    1.5       nan
+  unforeseen        0      0
+  late              3      5    1.11    0.5      1.00
+  trapped          22     68    0.76    3.3      1.00
+  accepted          9     20    0.93    3.3      0.64
+
+dra_g0.8_soft200: 80 episodes, 32 with a collision, 49 collision events, 165 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          28    101    0.31    2.0       nan
+  unforeseen        0      0
+  late              4     13    0.62    0.6      1.00
+  trapped          14     43    0.59    3.3      0.99
+  accepted          3      8    0.65    2.4      0.55
+
+dra_g0.7_soft100: 80 episodes, 36 with a collision, 47 collision events, 152 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          22     71    0.50    1.1       nan
+  unforeseen        0      0
+  late              3     12    0.87    0.7      1.00
+  trapped          11     41    0.75    2.7      0.99
+  accepted         11     28    0.87    3.5      0.63
+
+dra_g0.8_soft50: 80 episodes, 35 with a collision, 48 collision events, 160 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          19     73    0.35    0.9       nan
+  unforeseen        0      0
+  late              4     14    0.76    0.7      0.97
+  trapped          12     38    0.88    2.8      1.00
+  accepted         13     35    1.06    3.4      0.53

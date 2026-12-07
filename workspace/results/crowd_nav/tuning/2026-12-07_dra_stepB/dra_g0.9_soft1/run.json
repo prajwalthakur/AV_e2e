@@ -1,0 +1,679 @@
+{
+ "args": {
+  "planner": "dra",
+  "predictor": "tpp",
+  "sim_config": "/workspace/workspace/scenarios/crowd_nav/config/sim_config.yaml",
+  "episodes": "0:80",
+  "seed": 0,
+  "max_dist": 8.0,
+  "set": [
+   "sampling.std.v=0.2",
+   "sampling.std.w=0.5",
+   "risk.sigma_threshold=0.2",
+   "risk.time_discount=0.9"
+  ],
+  "save_plans": false,
+  "tag": "",
+  "out": "results/crowd_nav/tuning/2026-12-07_dra_stepB/dra_g0.9_soft1",
+  "overwrite": false
+ },
+ "started": "2026-12-07T13:22:01",
+ "compile_s": 14.80703879999055,
+ "episodes": [
+  [
+   "students001",
+   "4",
+   "7"
+  ],
+  [
+   "students001",
+   "18",
+   "7"
+  ],
+  [
+   "students001",
+   "19",
+   "7"
+  ],
+  [
+   "students001",
+   "25",
+   "7"
+  ],
+  [
+   "students001",
+   "35",
+   "7"
+  ],
+  [
+   "students001",
+   "36",
+   "7"
+  ],
+  [
+   "students001",
+   "42",
+   "7"
+  ],
+  [
+   "students001",
+   "43",
+   "7"
+  ],
+  [
+   "students001",
+   "55",
+   "7"
+  ],
+  [
+   "students001",
+   "55",
+   "38"
+  ],
+  [
+   "students001",
+   "56",
+   "7"
+  ],
+  [
+   "students001",
+   "56",
+   "80"
+  ],
+  [
+   "students001",
+   "67",
+   "10"
+  ],
+  [
+   "students001",
+   "69",
+   "12"
+  ],
+  [
+   "students001",
+   "70",
+   "24"
+  ],
+  [
+   "students001",
+   "73",
+   "20"
+  ],
+  [
+   "students001",
+   "74",
+   "28"
+  ],
+  [
+   "students001",
+   "78",
+   "31"
+  ],
+  [
+   "students001",
+   "79",
+   "34"
+  ],
+  [
+   "students001",
+   "82",
+   "28"
+  ],
+  [
+   "students001",
+   "82",
+   "59"
+  ],
+  [
+   "students001",
+   "83",
+   "7"
+  ],
+  [
+   "students001",
+   "83",
+   "38"
+  ],
+  [
+   "students001",
+   "84",
+   "33"
+  ],
+  [
+   "students001",
+   "86",
+   "37"
+  ],
+  [
+   "students001",
+   "90",
+   "36"
+  ],
+  [
+   "students001",
+   "94",
+   "84"
+  ],
+  [
+   "students001",
+   "95",
+   "85"
+  ],
+  [
+   "students001",
+   "105",
+   "130"
+  ],
+  [
+   "students001",
+   "107",
+   "132"
+  ],
+  [
+   "students001",
+   "116",
+   "190"
+  ],
+  [
+   "students001",
+   "116",
+   "246"
+  ],
+  [
+   "students001",
+   "117",
+   "200"
+  ],
+  [
+   "students001",
+   "125",
+   "234"
+  ],
+  [
+   "students001",
+   "144",
+   "351"
+  ],
+  [
+   "students001",
+   "144",
+   "382"
+  ],
+  [
+   "students001",
+   "147",
+   "356"
+  ],
+  [
+   "students001",
+   "147",
+   "387"
+  ],
+  [
+   "students001",
+   "164",
+   "105"
+  ],
+  [
+   "students001",
+   "165",
+   "107"
+  ],
+  [
+   "students001",
+   "167",
+   "128"
+  ],
+  [
+   "students001",
+   "173",
+   "147"
+  ],
+  [
+   "students001",
+   "198",
+   "241"
+  ],
+  [
+   "students001",
+   "204",
+   "278"
+  ],
+  [
+   "students001",
+   "209",
+   "305"
+  ],
+  [
+   "students001",
+   "209",
+   "341"
+  ],
+  [
+   "students001",
+   "209",
+   "392"
+  ],
+  [
+   "students001",
+   "210",
+   "324"
+  ],
+  [
+   "students001",
+   "211",
+   "326"
+  ],
+  [
+   "students001",
+   "218",
+   "348"
+  ],
+  [
+   "students001",
+   "220",
+   "360"
+  ],
+  [
+   "students001",
+   "225",
+   "366"
+  ],
+  [
+   "students001",
+   "228",
+   "377"
+  ],
+  [
+   "students001",
+   "229",
+   "381"
+  ],
+  [
+   "students001",
+   "242",
+   "38"
+  ],
+  [
+   "students001",
+   "243",
+   "43"
+  ],
+  [
+   "students001",
+   "244",
+   "44"
+  ],
+  [
+   "students001",
+   "254",
+   "88"
+  ],
+  [
+   "students001",
+   "255",
+   "91"
+  ],
+  [
+   "students001",
+   "258",
+   "101"
+  ],
+  [
+   "students001",
+   "258",
+   "132"
+  ],
+  [
+   "students001",
+   "264",
+   "131"
+  ],
+  [
+   "students001",
+   "264",
+   "162"
+  ],
+  [
+   "students001",
+   "265",
+   "135"
+  ],
+  [
+   "students001",
+   "272",
+   "171"
+  ],
+  [
+   "students001",
+   "272",
+   "202"
+  ],
+  [
+   "students001",
+   "291",
+   "265"
+  ],
+  [
+   "students001",
+   "292",
+   "268"
+  ],
+  [
+   "students001",
+   "302",
+   "281"
+  ],
+  [
+   "students001",
+   "311",
+   "359"
+  ],
+  [
+   "students001",
+   "314",
+   "306"
+  ],
+  [
+   "students001",
+   "314",
+   "350"
+  ],
+  [
+   "students001",
+   "316",
+   "319"
+  ],
+  [
+   "students001",
+   "320",
+   "343"
+  ],
+  [
+   "students001",
+   "320",
+   "393"
+  ],
+  [
+   "students001",
+   "323",
+   "352"
+  ],
+  [
+   "students001",
+   "327",
+   "361"
+  ],
+  [
+   "students001",
+   "328",
+   "365"
+  ],
+  [
+   "students001",
+   "335",
+   "395"
+  ],
+  [
+   "students001",
+   "336",
+   "386"
+  ]
+ ],
+ "sim_config": {
+  "common": {
+   "dt": 0.2,
+   "horizon": 20
+  },
+  "pedestrian": {
+   "plan_radius": 0.3,
+   "eval_radius": 0.2
+  },
+  "jax": {
+   "enable_x64": true,
+   "debug_nans": false,
+   "preallocate": false,
+   "platform": null
+  },
+  "robot": {
+   "model": "differential_drive",
+   "dim_state": 3,
+   "dim_control": 2,
+   "dim_euclid": 2,
+   "control_limit": [
+    [
+     0.0,
+     1.2
+    ],
+    [
+     -1.5,
+     1.5
+    ]
+   ],
+   "min_acceleration": {
+    "linear": -1.0,
+    "angular": -3.2
+   },
+   "max_acceleration": {
+    "linear": 1.0,
+    "angular": 3.2
+   },
+   "plan_radius": 0.3,
+   "eval_radius": 0.2,
+   "goal_tolerance": 0.3
+  },
+  "seed": 0,
+  "data": {
+   "raw_dir": "adaptive-prediction/experiments/pedestrians/raw",
+   "scene": "univ",
+   "scene_files": {
+    "eth": [
+     "biwi_eth"
+    ],
+    "hotel": [
+     "biwi_hotel"
+    ],
+    "univ": [
+     "students001",
+     "students003"
+    ],
+    "zara1": [
+     "crowds_zara01"
+    ],
+    "zara2": [
+     "crowds_zara02"
+    ]
+   },
+   "dt": 0.4,
+   "frame_step": 10,
+   "train_rows_end": {
+    "biwi_eth": 946,
+    "biwi_hotel": 1440,
+    "students001": 355,
+    "students003": 432,
+    "crowds_zara01": 711,
+    "crowds_zara02": 841
+   }
+  },
+  "tpp": {
+   "checkpoint_dir": "adaptive-prediction/experiments/pedestrians/kf_models",
+   "epoch": 5,
+   "out_dir": "results/crowd_nav/tpp_predictions_filtered",
+   "batch_size": 256,
+   "num_workers": 12
+  },
+  "episode": {
+   "window_sec": 12.0,
+   "timeout_factor": 1.6,
+   "history_sec": 2.8,
+   "min_displacement": 3.0,
+   "neighbor_radius": 5.0,
+   "min_neighbors": 3,
+   "exclude_groups": true,
+   "companion_min_frames": 8,
+   "companion_dist": 1.0,
+   "companion_frac": 0.7,
+   "max_episodes": 50,
+   "manifest_dir": "results/crowd_nav/episodes",
+   "index": 0
+  },
+  "controller": {
+   "type": "mppi",
+   "straight": {
+    "vx": 0.7
+   }
+  },
+  "predictor": {
+   "type": "tpp",
+   "sigma_w": 0.3,
+   "tpp_checkpoint": "univ_base",
+   "fallback_sigma_rate": 0.65
+  },
+  "viz": {
+   "mode": "interactive",
+   "autoplay": false,
+   "play_interval": 0.05,
+   "view_margin": 4.0,
+   "history_tail_sec": 2.0,
+   "show_plan_radius": true,
+   "show_predictions": true,
+   "pred_radius": 5.0,
+   "pred_sigma_scale": 2.0,
+   "pred_every": 10,
+   "headless_out": "results/crowd_nav/frames",
+   "headless_every": 5
+  }
+ },
+ "planner_config": {
+  "common": {
+   "dt": 0.2,
+   "horizon": 20
+  },
+  "pedestrian": {
+   "plan_radius": 0.3,
+   "eval_radius": 0.2
+  },
+  "jax": {
+   "enable_x64": true,
+   "debug_nans": false,
+   "preallocate": false,
+   "platform": null
+  },
+  "robot": {
+   "model": "differential_drive",
+   "dim_state": 3,
+   "dim_control": 2,
+   "dim_euclid": 2,
+   "control_limit": [
+    [
+     0.0,
+     1.2
+    ],
+    [
+     -1.5,
+     1.5
+    ]
+   ],
+   "min_acceleration": {
+    "linear": -1.0,
+    "angular": -3.2
+   },
+   "max_acceleration": {
+    "linear": 1.0,
+    "angular": 3.2
+   },
+   "plan_radius": 0.3,
+   "eval_radius": 0.2,
+   "goal_tolerance": 0.3
+  },
+  "mppi": {
+   "is_close_loop": true,
+   "do_timeshift": true,
+   "clamp_raw_controls": true,
+   "num_rollouts": 600,
+   "add_emergency_maneuver": true
+  },
+  "sampling": {
+   "std": {
+    "v": 0.2,
+    "w": 0.5
+   },
+   "temperature": 0.2,
+   "update_temperature": false,
+   "temperature_bounds": {
+    "lower": 0.1,
+    "upper": 1.5
+   },
+   "add_gamma_cost": true,
+   "gamma_weight": 0.015
+  },
+  "smoother": {
+   "enabled": true,
+   "window_size": 5,
+   "poly_order": 2
+  },
+  "risk": {
+   "cp_estimator": "gaussian",
+   "num_gaussian_samples": 1000,
+   "cov_floor": 1e-08,
+   "num_monte_carlo_samples": 12000,
+   "obs_weights": {
+    "soft": 1.0,
+    "hard": 50.0
+   },
+   "sigma_threshold": 0.2,
+   "time_discount": 0.9,
+   "cov_scale": 1.0
+  },
+  "obstacle": {
+   "num_obs": 48
+  },
+  "critics": {
+   "ConstraintCritic": {
+    "enabled": true,
+    "cost_power": 1,
+    "cost_weight": 4.0,
+    "include_wz": true
+   },
+   "GoalCritic": {
+    "enabled": true,
+    "cost_power": 1,
+    "cost_weight": 8.0,
+    "threshold_to_consider": 0.2
+   },
+   "GoalAngleCritic": {
+    "enabled": false,
+    "cost_power": 1,
+    "cost_weight": 5.0,
+    "threshold_to_consider": 0.5
+   },
+   "ObstaclesCritic": {
+    "enabled": true
+   },
+   "PreferForwardCritic": {
+    "enabled": false,
+    "cost_power": 1,
+    "cost_weight": 5.0,
+    "threshold_to_consider": 0.1
+   },
+   "PathAngleCritic": {
+    "enabled": true,
+    "cost_power": 1,
+    "cost_weight": 10.0,
+    "offset_from_furthest": 0.5,
+    "threshold_to_consider": 0.5,
+    "max_angle_to_furthest": 0.785398,
+    "mode": 0
+   }
+  }
+ },
+ "finished": "2026-12-07T13:47:14",
+ "wall_min": 25.211837371190388,
+ "totals": {
+  "reached": 0.9875,
+  "collided": 0.4875,
+  "collision_steps_mean": 2.325,
+  "solve_ms_mean": 474.9268745230576
+ }
+}

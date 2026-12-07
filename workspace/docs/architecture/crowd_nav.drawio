@@ -1,0 +1,95 @@
+<mxfile host="65bd71144e">
+    <diagram id="pipeline" name="Crowd-nav pipeline">
+        <mxGraphModel dx="1136" dy="717" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1960" pageHeight="820" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sim" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#f1f0ea;strokeColor=#52514e;strokeWidth=2;fontSize=17;fontColor=#1f1f1d;align=center;verticalAlign=middle;" value="&lt;b&gt;EpisodeSim (sim.py)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52514e&quot; style=&quot;font-size: 14px;&quot;&gt;ETH/UCY human trajectories data: &lt;br&gt;the robot replaces&lt;br&gt;one pedestrian (start, goal, time limit);&lt;br&gt;the others replay their recording&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="130" width="330" x="40" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="tpp" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#e6f6f0;strokeColor=#1baf7a;strokeWidth=2;fontSize=17;fontColor=#1f1f1d;align=center;verticalAlign=middle;" value="&lt;b&gt;Trajectron++ Predictor ( A CVAE based multi-agent trajectory predictor)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52514e&quot; style=&quot;font-size: 14px;&quot;&gt;per person and future step t:&lt;br&gt;mean μₜ and covariance Σₜ&lt;br&gt;precomputed, 20 × 0.2 s = 4 s horizon traj. prediction&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="130" width="350" x="500" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="pack" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1f1f1d;strokeWidth=2;fontSize=17;fontColor=#1f1f1d;align=center;verticalAlign=middle;" value="&lt;b&gt;MppiBridge.pack&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52514e&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Consider N number of nearest pedestrian for the planner to conisder.&lt;/span&gt;&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="130" width="300" x="980" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="van" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#2a78d6;strokeWidth=2;fontSize=17;fontColor=#1f1f1d;align=center;verticalAlign=middle;" value="&lt;b&gt;Vanilla MPPI&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52514e&quot; style=&quot;font-size: 14px;&quot;&gt;means only: distance d to μₜ, per person&lt;br&gt;collision cost 10000 if d &amp;lt; 0.6 m,&lt;br&gt;repulsion 3.5·exp(−(d − 0.7))&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="150" width="420" x="1467" y="41" as="geometry"/>
+                </mxCell>
+                <mxCell id="dra" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#2a78d6;strokeWidth=2;fontSize=17;fontColor=#1f1f1d;align=center;verticalAlign=middle;" value="&lt;b&gt;Dynamic Risk Aware-MPPI&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52514e&quot; style=&quot;font-size: 14px;&quot;&gt;Pₒ: 1000 samples of N(μₜ, Σₜ) within 0.6 m&lt;br&gt;P = 1 − ∏ₒ(1 − Pₒ)   (any collision, eq. 9)&lt;br&gt;cost γᵗ · (100·P + 50·1[P &amp;gt; 0.2]), γ = 0.8&lt;br&gt;noise std (0.2, 0.5), λ = 1&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="170" width="420" x="1460" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#fdeee7;strokeColor=#eb6834;strokeWidth=2;fontSize=17;fontColor=#1f1f1d;align=center;verticalAlign=middle;dashed=1;dashPattern=6 4;" value="&lt;b&gt;close_loop.py → results/&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#52514e&quot; style=&quot;font-size:14px&quot;&gt;summary.csv per episode, per-step npz logs&lt;br&gt;render_compare.py: side-by-side mp4&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="110" width="430" x="40" y="670" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="sim" style="html=1;rounded=0;strokeColor=#52514e;strokeWidth=2;endArrow=block;endFill=1;endSize=7;exitX=1.0000;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="tpp">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="t1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontSize=13;fontColor=#52514e;spacing=0;labelBackgroundColor=#ffffff;" value="past 2.8 s" vertex="1">
+                    <mxGeometry height="18" width="100" x="382" y="248" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="tpp" style="html=1;rounded=0;strokeColor=#1baf7a;strokeWidth=2;endArrow=block;endFill=1;endSize=7;exitX=1.0000;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="pack">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="t2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontSize=13;fontColor=#52514e;spacing=0;labelBackgroundColor=#ffffff;" value="μₜ, Σₜ" vertex="1">
+                    <mxGeometry height="18" width="100" x="862" y="248" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="pack" style="html=1;rounded=0;strokeColor=#2a78d6;strokeWidth=2;endArrow=block;endFill=1;endSize=7;exitX=1.0000;exitY=0.35;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="van">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1340" y="255.5"/>
+                            <mxPoint x="1340" y="115"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="t3" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontSize=13;fontColor=#52514e;spacing=0;labelBackgroundColor=#ffffff;" value="&amp;nbsp;&lt;br&gt;&amp;nbsp; &amp;nbsp; use only &lt;br&gt;predictor mean" vertex="1">
+                    <mxGeometry height="18" width="100" x="1355" y="138" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="pack" style="html=1;rounded=0;strokeColor=#2a78d6;strokeWidth=2;endArrow=block;endFill=1;endSize=7;exitX=1.0000;exitY=0.65;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="dra">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1340" y="294.5"/>
+                            <mxPoint x="1340" y="415"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="t4" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontSize=13;fontColor=#52514e;spacing=0;labelBackgroundColor=#ffffff;" value="μ and Σ" vertex="1">
+                    <mxGeometry height="18" width="100" x="1352" y="425" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="van" style="html=1;rounded=0;strokeColor=#1f1f1d;strokeWidth=2;endArrow=block;endFill=1;endSize=7;exitX=1.0000;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="sim">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1930" y="115"/>
+                            <mxPoint x="1930" y="600"/>
+                            <mxPoint x="205" y="600"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="dra" style="html=1;rounded=0;strokeColor=#1f1f1d;strokeWidth=2;endArrow=block;endFill=1;endSize=7;exitX=1.0000;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="sim">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1930" y="415"/>
+                            <mxPoint x="1930" y="600"/>
+                            <mxPoint x="205" y="600"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="t5" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontSize=13;fontColor=#1f1f1d;spacing=0;labelBackgroundColor=#ffffff;" value="(v, ω)" vertex="1">
+                    <mxGeometry height="18" width="60" x="1940" y="310" as="geometry"/>
+                </mxCell>
+                <mxCell id="t6" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontSize=13;fontColor=#52514e;spacing=0;labelBackgroundColor=#ffffff;" value="first command of the plan, every 0.2 s: v ∈ [−0.3, 1.2] m/s (reverse allowed), acceleration limits, one unicycle step;&lt;br&gt;collisions counted with body radii (0.2 m + 0.2 m); the planners keep 0.3 m + 0.3 m (0.1 for extra safety)" vertex="1">
+                    <mxGeometry height="36" width="960" x="460" y="610" as="geometry"/>
+                </mxCell>
+                <mxCell id="t7" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontSize=13;fontColor=#52514e;spacing=0;labelBackgroundColor=#ffffff;" value="both:&amp;nbsp; &amp;nbsp; &amp;nbsp;execpt the collision cost, every thing else kept same for &lt;br&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; vannila and DRA-MPPI" vertex="1">
+                    <mxGeometry height="36" width="420" x="1426" y="521" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="sim" style="html=1;rounded=0;strokeColor=#eb6834;strokeWidth=2;endArrow=block;endFill=1;endSize=7;exitX=0.1818;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.1395;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" target="ev">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="t8" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontSize=13;fontColor=#52514e;spacing=0;labelBackgroundColor=#ffffff;" value="per-step log" vertex="1">
+                    <mxGeometry height="18" width="120" x="112" y="640" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

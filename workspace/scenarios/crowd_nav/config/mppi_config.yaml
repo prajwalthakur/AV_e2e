@@ -1,0 +1,86 @@
+# DRA-MPPI planner settings for the crowd-navigation scenario.
+# dt, horizon, the robot model and its limits, and both agents' plan radii come from
+# robot_config.yaml / common_params.yaml, so the planner and the simulator cannot disagree.
+# Values below are from the original PlannerSandbox dyn_sim_config.yaml unless noted.
+imports: [robot_config.yaml]
+
+mppi:
+  is_close_loop: true         # start each solve from the robot's measured (v, omega)
+  do_timeshift: true          # warm start: shift the previous control sequence by one step
+  clamp_raw_controls: true    # average the accel-limited rollout controls (true) or the raw samples (false, nav2 default);
+                              # true: the final clamp barely acts (results/crowd_nav/tuning/2026-12-07_filter_constraints)
+  num_rollouts: 600
+  add_emergency_maneuver: true
+
+sampling:
+  # DRA settings tuned on the first 80 univ episodes; paper or original values in brackets.
+  # vanilla_mppi_config.yaml keeps the original (untuned) settings as the baseline.
+  std:                        # control noise std
+    v: 0.2                    # [m/s] (0.8 = control_limit max / 1.5); 0.2 gives smoother motion with the same safety
+    w: 0.5                    # [rad/s] (1.0)
+  temperature: 1.0            # (paper 0.2: the weights collapse onto one rollout, eta ~ 1); 5 averages too much
+  update_temperature: false
+  temperature_bounds:
+    lower: 0.1
+    upper: 1.5
+  add_gamma_cost: true
+  gamma_weight: 0.015
+
+smoother:                     # Savitzky-Golay, edges padded with the sent-command history / last value (nav2)
+  enabled: true
+  window_size: 5              # odd, <= horizon; nav2 uses 9 points at 0.05 s (0.45 s), 5 x 0.2 s = 1.0 s here
+  poly_order: 2
+
+risk:
+  cp_estimator: gaussian      # gaussian | uniform (the paper's estimator)
+  num_gaussian_samples: 1000  # per person per step (gaussian): standard error <= 0.016
+  cov_floor: 1.0e-8           # [m^2] added to covariances before Cholesky (zero covariance = exact point)
+  num_monte_carlo_samples: 12000   # uniform estimator only
+  obs_weights:
+    soft: 100.0               # (paper 1) graded risk; works only with time_discount < 1 (else the robot freezes)
+    hard: 50.0                # 500-10000 behaved identically at temperature 0.2 and reduced goal-reaching
+  sigma_threshold: 0.2        # (paper 0.05: in crowds every rollout is above it, the hard term saturates)
+  combine: union              # union = P(hit anyone), paper eq. 9 | sum = expected number of people hit (>= union)
+  time_discount: 0.8          # risk at rollout step t weighted by time_discount^t (1 = paper; far-ahead risk counts less)
+  cov_scale: 1.0              # multiplies predicted std devs (cov x cov_scale^2); > 1 corrects overconfident predictions
+
+obstacle:
+  num_obs: 48                 # people slots ([num_obs, horizon] with a mask); 32 slots were full in 36% of univ steps
+
+critics:
+  ConstraintCritic:           # nav2: penalises rollout speeds outside robot.control_limit (rollouts are accel-limited only)
+    enabled: true
+    cost_power: 1
+    cost_weight: 4.0          # nav2 default
+    include_wz: true          # also |w| beyond its limit (nav2 checks v only for a diff drive)
+
+  GoalCritic:
+    enabled: true
+    cost_power: 1
+    cost_weight: 8.0
+    threshold_to_consider: 0.2
+
+  GoalAngleCritic:
+    enabled: false            # crowd_nav: only the goal position counts (the human's final heading means little)
+    cost_power: 1
+    cost_weight: 5.0
+    threshold_to_consider: 0.5
+
+  ObstaclesCritic:            # DRA risk cost (DynObstaclesCritic): weights and threshold are in risk:,
+    enabled: true             # radii = robot / pedestrian plan_radius (injected)
+
+  PreferForwardCritic:
+    enabled: true               # the robot can reverse (v_min = -0.3): a small cost (~0.3 per reversing
+                                # step, nav2 weight) breaks ties in favour of driving forward
+    cost_power: 1
+    cost_weight: 5.0
+    threshold_to_consider: 0.1
+
+  PathAngleCritic:
+    enabled: true
+    cost_power: 1
+    cost_weight: 10.0
+    offset_from_furthest: 0.5
+    threshold_to_consider: 0.5
+    max_angle_to_furthest: 0.785398
+    mode: 0

@@ -1,0 +1,50 @@
+80 episodes, seed 0; min_clearance = median, others = mean; time_vs_human over reached episodes.
+
+run                  reached        collided collision_steps   min_clearance   time_vs_human          abs_dw
+vanilla_fwd            0.938           0.400           2.788           0.100           0.800           1.235
+vanilla_rev            0.887           0.325           1.475           0.138           0.792           1.195
+dra_fwd                0.988           0.400           1.762           0.081           0.651           1.179
+dra_rev                0.963           0.338           1.363           0.112           0.668           1.171
+
+run           events  robot-driven (ep, steps)  person-driven  stopped at onset  reversing at onset  steps v<0  ep with v<0  mean rev [s]
+vanilla_fwd       45                 7 (6, 17)             38                25                   0      0.000        0.000          0.00
+vanilla_rev       36                  2 (2, 6)             34                12                  12      0.120        0.487          1.96
+dra_fwd           41               13 (13, 38)             28                13                   0      0.000        0.000          0.00
+dra_rev           34                 8 (7, 26)             26                10                   1      0.057        0.350          0.87
+
+Paired differences A - B (mean [95% CI]); * = CI excludes 0
+  collided
+    vanilla_rev  - vanilla_fwd    -0.075 [  -0.150,   +0.000]   (n=80)
+    dra_rev      - dra_fwd        -0.062 [  -0.138,   +0.013]   (n=80)
+    dra_rev      - vanilla_rev    +0.013 [  -0.075,   +0.113]   (n=80)
+    dra_fwd      - vanilla_fwd    +0.000 [  -0.100,   +0.087]   (n=80)
+  collision_steps
+    vanilla_rev  - vanilla_fwd    -1.312 [  -2.562,   -0.400] *   (n=80)
+    dra_rev      - dra_fwd        -0.400 [  -0.838,   -0.013] *   (n=80)
+    dra_rev      - vanilla_rev    -0.113 [  -0.800,   +0.512]   (n=80)
+    dra_fwd      - vanilla_fwd    -1.025 [  -2.300,   -0.037] *   (n=80)
+  robot_driven
+    vanilla_rev  - vanilla_fwd    -0.062 [  -0.138,   -0.013] *   (n=80)
+    dra_rev      - dra_fwd        -0.062 [  -0.138,   +0.013]   (n=80)
+    dra_rev      - vanilla_rev    +0.075 [  +0.013,   +0.150] *   (n=80)
+    dra_fwd      - vanilla_fwd    +0.075 [  -0.025,   +0.175]   (n=80)
+  reached
+    vanilla_rev  - vanilla_fwd    -0.050 [  -0.125,   +0.013]   (n=80)
+    dra_rev      - dra_fwd        -0.025 [  -0.062,   +0.000]   (n=80)
+    dra_rev      - vanilla_rev    +0.075 [  +0.025,   +0.138] *   (n=80)
+    dra_fwd      - vanilla_fwd    +0.050 [  +0.013,   +0.100] *   (n=80)
+  min_clearance
+    vanilla_rev  - vanilla_fwd    +0.043 [  +0.011,   +0.077] *   (n=80)
+    dra_rev      - dra_fwd        +0.036 [  +0.007,   +0.067] *   (n=80)
+    dra_rev      - vanilla_rev    -0.013 [  -0.046,   +0.018]   (n=80)
+    dra_fwd      - vanilla_fwd    -0.006 [  -0.045,   +0.034]   (n=80)
+  time_vs_human
+    vanilla_rev  - vanilla_fwd    -0.003 [  -0.039,   +0.032]   (n=69)
+    dra_rev      - dra_fwd        +0.034 [  +0.014,   +0.057] *   (n=77)
+    dra_rev      - vanilla_rev    -0.126 [  -0.185,   -0.071] *   (n=71)
+    dra_fwd      - vanilla_fwd    -0.153 [  -0.209,   -0.104] *   (n=75)
+  abs_dw
+    vanilla_rev  - vanilla_fwd    -0.040 [  -0.089,   +0.008]   (n=80)
+    dra_rev      - dra_fwd        -0.008 [  -0.043,   +0.027]   (n=80)
+    dra_rev      - vanilla_rev    -0.024 [  -0.086,   +0.040]   (n=80)
+    dra_fwd      - vanilla_fwd    -0.056 [  -0.118,   +0.010]   (n=80)

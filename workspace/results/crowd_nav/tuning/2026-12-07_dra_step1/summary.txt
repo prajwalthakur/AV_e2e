@@ -1,0 +1,113 @@
+80 episodes; min_clearance = median, others = mean; all_risky = share of solves where every rollout is risky
+
+run                            reached        collided collision_steps   min_clearance   time_vs_human          abs_dw       all_risky        solve_ms
+dra_step0                        0.887           0.500           2.550          -0.002           0.856           1.366           0.516         127.614
+dra_soft100                      0.637           0.525           3.163          -0.005           0.917           1.399           0.490         133.133
+dra_soft100_hard200              0.575           0.512           3.263          -0.007           0.928           1.381           0.403         121.653
+dra_soft20                       0.762           0.487           2.425           0.009           0.846           1.398           0.512         131.665
+dra_soft20_goal4                 0.725           0.463           2.913           0.062           0.929           1.349           0.493         117.932
+dra_soft20_thr0.2                0.875           0.613           2.525          -0.093           0.797           1.318           0.335         127.412
+dra_thr0.2                       0.925           0.475           2.212           0.008           0.779           1.309           0.318         129.141
+/workspace/workspace/results/crowd_nav/tuning/2026-12-07_dra_step1/compare.py:61: RuntimeWarning: Mean of empty slice
+  vals = [np.nanmedian(d[c]) if c == "min_clearance" else np.nanmean(d[c]) for c in cols]
+vanilla_base                     0.938           0.400           2.788           0.100           0.800           1.235             nan         108.062
+
+Paired differences vs dra_step0 (mean [95% CI]); * = CI excludes 0
+  collided
+    dra_soft100              +0.025 [  -0.062,   +0.113]
+    dra_soft100_hard200      +0.013 [  -0.087,   +0.113]
+    dra_soft20               -0.013 [  -0.100,   +0.087]
+    dra_soft20_goal4         -0.037 [  -0.138,   +0.050]
+    dra_soft20_thr0.2        +0.113 [  +0.000,   +0.225]
+    dra_thr0.2               -0.025 [  -0.125,   +0.075]
+    vanilla_base             -0.100 [  -0.212,   +0.013]
+  collision_steps
+    dra_soft100              +0.613 [  -0.350,   +1.762]
+    dra_soft100_hard200      +0.713 [  -0.362,   +1.950]
+    dra_soft20               -0.125 [  -0.688,   +0.438]
+    dra_soft20_goal4         +0.362 [  -0.450,   +1.275]
+    dra_soft20_thr0.2        -0.025 [  -0.613,   +0.575]
+    dra_thr0.2               -0.338 [  -0.912,   +0.250]
+    vanilla_base             +0.237 [  -0.800,   +1.425]
+  reached
+    dra_soft100              -0.250 [  -0.350,   -0.163] *
+    dra_soft100_hard200      -0.312 [  -0.412,   -0.200] *
+    dra_soft20               -0.125 [  -0.200,   -0.062] *
+    dra_soft20_goal4         -0.163 [  -0.250,   -0.087] *
+    dra_soft20_thr0.2        -0.013 [  -0.075,   +0.050]
+    dra_thr0.2               +0.037 [  -0.013,   +0.100]
+    vanilla_base             +0.050 [  -0.037,   +0.138]
+  min_clearance
+    dra_soft100              +0.018 [  -0.029,   +0.065]
+    dra_soft100_hard200      +0.028 [  -0.018,   +0.072]
+    dra_soft20               +0.009 [  -0.033,   +0.050]
+    dra_soft20_goal4         +0.016 [  -0.025,   +0.057]
+    dra_soft20_thr0.2        -0.047 [  -0.097,   +0.001]
+    dra_thr0.2               -0.004 [  -0.048,   +0.041]
+    vanilla_base             +0.050 [  -0.001,   +0.102]
+  time_vs_human
+    dra_soft100              +0.143 [  +0.062,   +0.230] *
+    dra_soft100_hard200      +0.148 [  +0.068,   +0.236] *
+    dra_soft20               +0.036 [  -0.018,   +0.093]
+    dra_soft20_goal4         +0.110 [  +0.043,   +0.191] *
+    dra_soft20_thr0.2        -0.055 [  -0.112,   -0.001] *
+    dra_thr0.2               -0.089 [  -0.152,   -0.031] *
+    vanilla_base             -0.065 [  -0.130,   +0.001]
+  abs_dw
+    dra_soft100              +0.032 [  -0.009,   +0.075]
+    dra_soft100_hard200      +0.014 [  -0.026,   +0.055]
+    dra_soft20               +0.032 [  -0.006,   +0.071]
+    dra_soft20_goal4         -0.018 [  -0.055,   +0.022]
+    dra_soft20_thr0.2        -0.048 [  -0.091,   -0.004] *
+    dra_thr0.2               -0.057 [  -0.098,   -0.016] *
+    vanilla_base             -0.132 [  -0.190,   -0.073] *
+
+Paired differences vs vanilla_base (mean [95% CI]); * = CI excludes 0
+  collided
+    dra_step0                +0.100 [  -0.013,   +0.212]
+    dra_soft100              +0.125 [  +0.013,   +0.237] *
+    dra_soft100_hard200      +0.113 [  +0.013,   +0.212] *
+    dra_soft20               +0.087 [  -0.013,   +0.200]
+    dra_soft20_goal4         +0.062 [  -0.050,   +0.175]
+    dra_soft20_thr0.2        +0.212 [  +0.113,   +0.325] *
+    dra_thr0.2               +0.075 [  -0.013,   +0.175]
+  collision_steps
+    dra_step0                -0.237 [  -1.425,   +0.800]
+    dra_soft100              +0.375 [  -0.863,   +1.613]
+    dra_soft100_hard200      +0.475 [  -0.688,   +1.750]
+    dra_soft20               -0.362 [  -1.450,   +0.500]
+    dra_soft20_goal4         +0.125 [  -1.100,   +1.125]
+    dra_soft20_thr0.2        -0.263 [  -1.375,   +0.650]
+    dra_thr0.2               -0.575 [  -1.663,   +0.325]
+  reached
+    dra_step0                -0.050 [  -0.138,   +0.037]
+    dra_soft100              -0.300 [  -0.400,   -0.200] *
+    dra_soft100_hard200      -0.362 [  -0.463,   -0.263] *
+    dra_soft20               -0.175 [  -0.275,   -0.075] *
+    dra_soft20_goal4         -0.212 [  -0.325,   -0.113] *
+    dra_soft20_thr0.2        -0.062 [  -0.150,   +0.025]
+    dra_thr0.2               -0.013 [  -0.087,   +0.062]
+  min_clearance
+    dra_step0                -0.050 [  -0.102,   +0.001]
+    dra_soft100              -0.032 [  -0.083,   +0.019]
+    dra_soft100_hard200      -0.022 [  -0.073,   +0.027]
+    dra_soft20               -0.040 [  -0.097,   +0.015]
+    dra_soft20_goal4         -0.034 [  -0.085,   +0.017]
+    dra_soft20_thr0.2        -0.097 [  -0.147,   -0.050] *
+    dra_thr0.2               -0.054 [  -0.094,   -0.016] *
+  time_vs_human
+    dra_step0                +0.065 [  -0.001,   +0.130]
+    dra_soft100              +0.194 [  +0.124,   +0.267] *
+    dra_soft100_hard200      +0.246 [  +0.159,   +0.336] *
+    dra_soft20               +0.102 [  +0.034,   +0.175] *
+    dra_soft20_goal4         +0.175 [  +0.110,   +0.241] *
+    dra_soft20_thr0.2        +0.018 [  -0.048,   +0.087]
+    dra_thr0.2               -0.015 [  -0.078,   +0.046]
+  abs_dw
+    dra_step0                +0.132 [  +0.073,   +0.190] *
+    dra_soft100              +0.164 [  +0.108,   +0.224] *
+    dra_soft100_hard200      +0.146 [  +0.087,   +0.208] *
+    dra_soft20               +0.164 [  +0.105,   +0.224] *
+    dra_soft20_goal4         +0.114 [  +0.053,   +0.176] *
+    dra_soft20_thr0.2        +0.083 [  +0.022,   +0.144] *
+    dra_thr0.2               +0.075 [  +0.009,   +0.143] *

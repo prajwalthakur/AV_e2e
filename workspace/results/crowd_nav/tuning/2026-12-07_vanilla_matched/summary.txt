@@ -1,0 +1,41 @@
+80 episodes, seed 0; min_clearance = median, others = mean; time_vs_human over reached episodes.
+
+run                  reached        collided collision_steps   min_clearance   time_vs_human          abs_dw
+vanilla_base           0.887           0.325           1.475           0.138           0.792           1.195
+vanilla_match           0.850           0.500           2.962          -0.006           0.852           1.164
+dra                    0.963           0.338           1.363           0.112           0.668           1.171
+
+run           events  robot-driven (ep, steps)  person-driven  stopped at onset  reversing at onset  steps v<0  ep with v<0  mean rev [s]
+vanilla_base      36                  2 (2, 6)             34                12                  12      0.120        0.487          1.96
+vanilla_match      63                 6 (6, 17)             57                15                  29      0.179        0.637          2.34
+dra               34                 8 (7, 26)             26                10                   1      0.057        0.350          0.87
+
+Paired differences A - B (mean [95% CI]); * = CI excludes 0
+  collided
+    vanilla_match - vanilla_base   +0.175 [  +0.100,   +0.263] *   (n=80)
+    dra          - vanilla_match   -0.163 [  -0.263,   -0.075] *   (n=80)
+    dra          - vanilla_base   +0.013 [  -0.075,   +0.113]   (n=80)
+  collision_steps
+    vanilla_match - vanilla_base   +1.488 [  +0.637,   +2.400] *   (n=80)
+    dra          - vanilla_match   -1.600 [  -2.612,   -0.612] *   (n=80)
+    dra          - vanilla_base   -0.113 [  -0.800,   +0.512]   (n=80)
+  robot_driven
+    vanilla_match - vanilla_base   +0.050 [  +0.000,   +0.113]   (n=80)
+    dra          - vanilla_match   +0.025 [  -0.075,   +0.125]   (n=80)
+    dra          - vanilla_base   +0.075 [  +0.013,   +0.150] *   (n=80)
+  reached
+    vanilla_match - vanilla_base   -0.037 [  -0.113,   +0.025]   (n=80)
+    dra          - vanilla_match   +0.113 [  +0.037,   +0.188] *   (n=80)
+    dra          - vanilla_base   +0.075 [  +0.025,   +0.138] *   (n=80)
+  min_clearance
+    vanilla_match - vanilla_base   -0.098 [  -0.142,   -0.056] *   (n=80)
+    dra          - vanilla_match   +0.084 [  +0.037,   +0.131] *   (n=80)
+    dra          - vanilla_base   -0.013 [  -0.046,   +0.018]   (n=80)
+  time_vs_human
+    vanilla_match - vanilla_base   +0.052 [  +0.001,   +0.103] *   (n=66)
+    dra          - vanilla_match   -0.180 [  -0.245,   -0.118] *   (n=67)
+    dra          - vanilla_base   -0.126 [  -0.185,   -0.071] *   (n=71)
+  abs_dw
+    vanilla_match - vanilla_base   -0.031 [  -0.079,   +0.017]   (n=80)
+    dra          - vanilla_match   +0.007 [  -0.049,   +0.060]   (n=80)
+    dra          - vanilla_base   -0.024 [  -0.086,   +0.040]   (n=80)

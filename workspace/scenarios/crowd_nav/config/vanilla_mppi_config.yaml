@@ -1,0 +1,81 @@
+# Vanilla MPPI (distance-based obstacle cost, uses predicted means only) for the
+# crowd-navigation scenario. Same structure as mppi_config.yaml (DRA-MPPI); load one of
+# the two planner configs, not both (they own the same top-level keys).
+# dt, horizon, the robot model and its limits, and both agents' plan radii come from
+# robot_config.yaml / common_params.yaml. Values below are from
+# the original PlannerSandbox vanilla_sim_config.yaml unless noted.
+imports: [robot_config.yaml]
+
+mppi:
+  is_close_loop: true         # start each solve from the robot's measured (v, omega)
+  do_timeshift: true          # warm start: shift the previous control sequence by one step
+  clamp_raw_controls: true    # average the accel-limited rollout controls (true) or the raw samples (false, nav2 default);
+                              # true: the final clamp barely acts (results/crowd_nav/tuning/2026-12-07_filter_constraints)
+  num_rollouts: 600
+  add_emergency_maneuver: true
+
+sampling:
+  std:                        # control noise std (control_limit max / 1.5)
+    v: 0.8                    # [m/s]
+    w: 1.0                    # [rad/s]
+  temperature: 5              # original vanilla value (DRA-MPPI uses 1.0)
+  update_temperature: false
+  temperature_bounds:
+    lower: 0.1
+    upper: 1.5
+  add_gamma_cost: true
+  gamma_weight: 0.015
+
+smoother:                     # Savitzky-Golay, edges padded with the sent-command history / last value (nav2)
+  enabled: true
+  window_size: 5              # odd, <= horizon; nav2 uses 9 points at 0.05 s (0.45 s), 5 x 0.2 s = 1.0 s here
+  poly_order: 2
+
+obstacle:
+  num_obs: 48                 # people slots ([num_obs, horizon] with a mask); 32 slots were full in 36% of univ steps
+
+critics:
+  ConstraintCritic:           # nav2: penalises rollout speeds outside robot.control_limit (rollouts are accel-limited only)
+    enabled: true
+    cost_power: 1
+    cost_weight: 4.0          # nav2 default
+    include_wz: true          # also |w| beyond its limit (nav2 checks v only for a diff drive)
+
+  GoalCritic:
+    enabled: true
+    cost_power: 1
+    cost_weight: 8.0
+    threshold_to_consider: 0.2
+
+  GoalAngleCritic:
+    enabled: false            # crowd_nav: only the goal position counts
+    cost_power: 1
+    cost_weight: 5.0
+    threshold_to_consider: 0.5
+
+  ObstaclesCritic:            # robot_radius / obstacles_radius = robot / pedestrian plan_radius
+    enabled: true
+    cost_power: 1
+    repulsion_weight: 3.5
+    critical_weight: 20.0
+    collision_cost: 10000.0
+    collision_margin_distance: 0.1
+    near_goal_distance: 0.5
+    buffer_radius: 0.01
+    consider_obs_density: true
+
+  PreferForwardCritic:
+    enabled: true               # the robot can reverse (v_min = -0.3): a small cost (~0.3 per reversing
+                                # step, nav2 weight) breaks ties in favour of driving forward
+    cost_power: 1
+    cost_weight: 5.0
+    threshold_to_consider: 0.1
+
+  PathAngleCritic:
+    enabled: true
+    cost_power: 1
+    cost_weight: 10.0
+    offset_from_furthest: 0.5
+    threshold_to_consider: 0.5
+    max_angle_to_furthest: 0.785398
+    mode: 0

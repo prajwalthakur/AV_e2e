@@ -1,0 +1,18 @@
+
+dra_g0.8_soft100: 80 episodes, 31 with a collision, 40 collision events, 130 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          19     74    0.28    1.1       nan
+  unforeseen        0      0
+  late              2      4    1.00    0.8      1.00
+  trapped          12     34    0.82    3.3      0.99
+  accepted          7     18    0.90    3.2      0.45
+  events -> results/crowd_nav/tuning/2026-12-07_dra_stepB/dra_g0.8_soft100/collision_events.csv
+
+dra_g0.9_soft100: 80 episodes, 42 with a collision, 60 collision events, 224 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          28    117    0.25    2.0       nan
+  unforeseen        0      0
+  late              4     15    0.62    0.6      0.97
+  trapped          19     69    0.55    3.5      0.99
+  accepted          9     23    0.64    3.3      0.62
+  events -> results/crowd_nav/tuning/2026-12-07_dra_stepB/dra_g0.9_soft100/collision_events.csv

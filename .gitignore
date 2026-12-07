@@ -4,7 +4,13 @@ workspace/filtered_data/*
 !workspace/data/.gitkeep
 !workspace/filtered_data/.gitkeep
 /workspace/project_docs
-
+/workspace/adaptive-prediction
+/workspace/cache
+/workspace/papers
+/workspace/report
+workspace/results/crowd_nav/tuning/**/episodes/
+workspace/results/crowd_nav/tuning/*/*.json
+*.venvs
 *.dill
 *.pkl
 *.feather
@@ -171,3 +177,6 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# large generated prediction arrays (exceed GitHub 100MB limit)
+workspace/results/**/*.npz

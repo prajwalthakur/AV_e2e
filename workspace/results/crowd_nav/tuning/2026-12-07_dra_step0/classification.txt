@@ -1,0 +1,9 @@
+
+dra_sv0.2_sw0.5: 80 episodes, 40 with a collision, 59 collision events, 204 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          23     95    0.43    1.5      1.00
+  unforeseen        0      0
+  late              3      5    0.58    0.6      1.00
+  trapped          29     94    0.78    3.3      1.00
+  accepted          4     10    0.63    3.1      0.44
+  events -> results/crowd_nav/tuning/2026-12-07_dra_step0/dra_sv0.2_sw0.5/collision_events.csv

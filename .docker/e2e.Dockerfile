@@ -32,6 +32,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN python -m pip install --upgrade --ignore-installed pip
 
+RUN apt-get update && apt-get install -y libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 \
+    libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 \
+    libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libxcb-xfixes0 libegl1 libfontconfig1 libdbus-1-3
 # ---------- Python deps (torch GPU, av2-api, s5cmd, training extras) ----------
 COPY .docker/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt

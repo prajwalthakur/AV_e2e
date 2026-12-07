@@ -1,0 +1,59 @@
+4 settings, 195 episodes in common
+
+setting                   reached      collided collision_steps min_clearance time_vs_human        mean_v        abs_dv        abs_dw w_flips_per_s  at_acc_limit
+dra_sv0.2_sw0.5             0.887         0.487         2.128         0.015         0.840         0.758         0.397         1.353         0.912         0.088
+dra_sv0.8_sw1.0             0.882         0.518         2.236        -0.017         0.841         0.777         0.462         1.640         0.933         0.184
+vanilla_sv0.4_sw1.0         0.897         0.338         2.108         0.119         0.793         0.813         0.317         1.109         0.799         0.057
+vanilla_sv0.8_sw1.0         0.959         0.333         1.795         0.143         0.785         0.845         0.334         1.222         0.806         0.071
+
+setting                 viol_frac   viol_weight       wviol_v       wviol_w  avg_excess_v  avg_excess_w  smooth_chg_v  smooth_chg_w      clamp0_v      clamp0_w   plan_cp_max      solve_ms
+dra_sv0.2_sw0.5             0.907         0.905         0.159         0.020         0.205         0.061         0.108         0.337         0.033         0.003         0.304       141.233
+dra_sv0.8_sw1.0             0.943         0.955         0.528         0.072         0.438         0.176         0.123         0.380         0.052         0.010         0.266       141.676
+vanilla_sv0.4_sw1.0         0.940         0.946         0.300         0.055         0.222         0.065         0.076         0.247         0.048         0.007           nan       123.560
+vanilla_sv0.8_sw1.0         0.939         0.961         0.497         0.056         0.340         0.075         0.089         0.279         0.059         0.007           nan       122.901
+
+Paired differences (A - B), mean [95% bootstrap CI] over common episodes
+
+  collided
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.031 [  -0.103,   +0.036]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    +0.005 [  -0.056,   +0.067]
+
+  collision_steps
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.108 [  -0.600,   +0.344]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    +0.313 [  -0.282,   +0.913]
+
+  reached
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        +0.005 [  -0.051,   +0.062]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.062 [  -0.103,   -0.026]
+
+  time_vs_human
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.001 [  -0.037,   +0.035]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    +0.026 [  -0.001,   +0.055]
+
+  abs_dv
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.064 [  -0.079,   -0.049]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.018 [  -0.029,   -0.006]
+
+  abs_dw
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.286 [  -0.316,   -0.257]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.113 [  -0.143,   -0.083]
+
+  w_flips_per_s
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.021 [  -0.075,   +0.033]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.006 [  -0.052,   +0.039]
+
+  at_acc_limit
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.096 [  -0.107,   -0.085]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.014 [  -0.022,   -0.006]
+
+  clamp0_v
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.019 [  -0.023,   -0.016]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.011 [  -0.014,   -0.008]
+
+  clamp0_w
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.006 [  -0.008,   -0.004]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.000 [  -0.002,   +0.002]
+
+  viol_weight
+    dra_sv0.2_sw0.5     - dra_sv0.8_sw1.0        -0.051 [  -0.063,   -0.039]
+    vanilla_sv0.4_sw1.0 - vanilla_sv0.8_sw1.0    -0.015 [  -0.022,   -0.008]

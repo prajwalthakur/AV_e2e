@@ -1,0 +1,4378 @@
+{
+ "scene": "univ",
+ "rules": {
+  "window_sec": 12.0,
+  "timeout_factor": 1.6,
+  "history_sec": 2.8,
+  "min_displacement": 3.0,
+  "neighbor_radius": 5.0,
+  "min_neighbors": 3,
+  "exclude_groups": true,
+  "companion_min_frames": 8,
+  "companion_dist": 1.0,
+  "companion_frac": 0.7
+ },
+ "summary": {
+  "episodes": 195,
+  "per_set": {
+   "seen": 154,
+   "heldout": 20,
+   "straddle": 21
+  },
+  "window_s": {
+   "min": 12.0,
+   "median": 12.0,
+   "max": 12.0
+  },
+  "time_limit_s": {
+   "min": 19.2,
+   "median": 19.2,
+   "max": 19.2
+  },
+  "recording_after_start_s": {
+   "min": 19.2,
+   "median": 19.2,
+   "max": 19.2
+  },
+  "human_path_m": {
+   "min": 3.066,
+   "median": 7.861,
+   "max": 15.067
+  },
+  "start_goal_m": {
+   "min": 3.001,
+   "median": 7.146,
+   "max": 14.028
+  },
+  "human_speed_mps": {
+   "min": 0.256,
+   "median": 0.655,
+   "max": 1.256
+  },
+  "excluded": {
+   "group_walker_windows": 330,
+   "too_little_recording": [
+    {
+     "recording": "students001",
+     "ped_id": 341,
+     "f0": 413,
+     "set": "heldout",
+     "recording_after_start_s": 12.0
+    },
+    {
+     "recording": "students003",
+     "ped_id": 266,
+     "f0": 500,
+     "set": "heldout",
+     "recording_after_start_s": 16.0
+    },
+    {
+     "recording": "students003",
+     "ped_id": 267,
+     "f0": 505,
+     "set": "heldout",
+     "recording_after_start_s": 14.0
+    },
+    {
+     "recording": "students003",
+     "ped_id": 371,
+     "f0": 498,
+     "set": "heldout",
+     "recording_after_start_s": 16.8
+    }
+   ]
+  }
+ },
+ "episodes": [
+  {
+   "recording": "students001",
+   "ped_id": 4,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.706,
+   "start_goal_m": 8.137,
+   "human_speed_mps": 0.725,
+   "start": [
+    12.137,
+    4.924
+   ],
+   "goal": [
+    6.575,
+    10.863
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 18,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.765,
+   "start_goal_m": 8.835,
+   "human_speed_mps": 0.814,
+   "start": [
+    3.631,
+    3.051
+   ],
+   "goal": [
+    11.668,
+    6.719
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 19,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.081,
+   "start_goal_m": 7.744,
+   "human_speed_mps": 0.673,
+   "start": [
+    3.534,
+    2.259
+   ],
+   "goal": [
+    10.041,
+    6.459
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 25,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.93,
+   "start_goal_m": 7.383,
+   "human_speed_mps": 1.078,
+   "start": [
+    6.026,
+    9.355
+   ],
+   "goal": [
+    9.74,
+    2.975
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 35,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.414,
+   "start_goal_m": 5.204,
+   "human_speed_mps": 0.451,
+   "start": [
+    7.759,
+    12.36
+   ],
+   "goal": [
+    7.179,
+    7.189
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 36,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.118,
+   "start_goal_m": 4.857,
+   "human_speed_mps": 0.426,
+   "start": [
+    7.338,
+    10.818
+   ],
+   "goal": [
+    11.908,
+    9.174
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 42,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.175,
+   "start_goal_m": 5.898,
+   "human_speed_mps": 0.515,
+   "start": [
+    6.33,
+    6.08
+   ],
+   "goal": [
+    0.623,
+    4.592
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 43,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 13.1,
+   "start_goal_m": 12.959,
+   "human_speed_mps": 1.092,
+   "start": [
+    13.258,
+    6.133
+   ],
+   "goal": [
+    1.75,
+    0.175
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 55,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.323,
+   "start_goal_m": 4.999,
+   "human_speed_mps": 0.444,
+   "start": [
+    13.322,
+    7.717
+   ],
+   "goal": [
+    8.465,
+    8.899
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 55,
+   "f0": 38,
+   "f1": 68,
+   "f_end": 86,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.585,
+   "start_goal_m": 3.564,
+   "human_speed_mps": 0.382,
+   "start": [
+    8.263,
+    8.776
+   ],
+   "goal": [
+    7.062,
+    12.131
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 56,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.214,
+   "start_goal_m": 6.035,
+   "human_speed_mps": 0.518,
+   "start": [
+    11.48,
+    7.383
+   ],
+   "goal": [
+    5.895,
+    5.097
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 56,
+   "f0": 80,
+   "f1": 110,
+   "f_end": 128,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.118,
+   "start_goal_m": 3.089,
+   "human_speed_mps": 0.26,
+   "start": [
+    3.012,
+    5.349
+   ],
+   "goal": [
+    0.225,
+    4.017
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 67,
+   "f0": 10,
+   "f1": 40,
+   "f_end": 58,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.853,
+   "start_goal_m": 7.28,
+   "human_speed_mps": 0.654,
+   "start": [
+    7.798,
+    12.762
+   ],
+   "goal": [
+    3.178,
+    7.136
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 69,
+   "f0": 12,
+   "f1": 42,
+   "f_end": 60,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.339,
+   "start_goal_m": 9.637,
+   "human_speed_mps": 0.862,
+   "start": [
+    3.619,
+    12.27
+   ],
+   "goal": [
+    9.576,
+    4.695
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 70,
+   "f0": 24,
+   "f1": 54,
+   "f_end": 72,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.259,
+   "start_goal_m": 3.928,
+   "human_speed_mps": 0.355,
+   "start": [
+    3.778,
+    12.304
+   ],
+   "goal": [
+    5.816,
+    8.946
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 73,
+   "f0": 20,
+   "f1": 50,
+   "f_end": 68,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.695,
+   "start_goal_m": 11.659,
+   "human_speed_mps": 0.975,
+   "start": [
+    12.995,
+    5.189
+   ],
+   "goal": [
+    2.077,
+    1.098
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 74,
+   "f0": 28,
+   "f1": 58,
+   "f_end": 76,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.467,
+   "start_goal_m": 11.408,
+   "human_speed_mps": 0.956,
+   "start": [
+    12.49,
+    4.85
+   ],
+   "goal": [
+    1.76,
+    0.976
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 78,
+   "f0": 31,
+   "f1": 61,
+   "f_end": 79,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 13.077,
+   "start_goal_m": 12.828,
+   "human_speed_mps": 1.09,
+   "start": [
+    13.334,
+    6.976
+   ],
+   "goal": [
+    0.769,
+    4.391
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 79,
+   "f0": 34,
+   "f1": 64,
+   "f_end": 82,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.212,
+   "start_goal_m": 11.074,
+   "human_speed_mps": 0.934,
+   "start": [
+    12.77,
+    5.728
+   ],
+   "goal": [
+    1.714,
+    5.094
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 82,
+   "f0": 28,
+   "f1": 58,
+   "f_end": 76,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.307,
+   "start_goal_m": 3.117,
+   "human_speed_mps": 0.276,
+   "start": [
+    8.891,
+    8.742
+   ],
+   "goal": [
+    5.87,
+    9.508
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 82,
+   "f0": 59,
+   "f1": 89,
+   "f_end": 107,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.166,
+   "start_goal_m": 4.056,
+   "human_speed_mps": 0.347,
+   "start": [
+    5.735,
+    9.604
+   ],
+   "goal": [
+    3.184,
+    12.757
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 83,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.515,
+   "start_goal_m": 4.367,
+   "human_speed_mps": 0.46,
+   "start": [
+    13.643,
+    8.484
+   ],
+   "goal": [
+    9.31,
+    9.032
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 83,
+   "f0": 38,
+   "f1": 68,
+   "f_end": 86,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.895,
+   "start_goal_m": 3.421,
+   "human_speed_mps": 0.408,
+   "start": [
+    9.124,
+    9.069
+   ],
+   "goal": [
+    7.051,
+    11.79
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 84,
+   "f0": 33,
+   "f1": 63,
+   "f_end": 81,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.531,
+   "start_goal_m": 9.276,
+   "human_speed_mps": 0.794,
+   "start": [
+    4.841,
+    3.811
+   ],
+   "goal": [
+    2.388,
+    12.757
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 86,
+   "f0": 37,
+   "f1": 67,
+   "f_end": 85,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 13.234,
+   "start_goal_m": 12.366,
+   "human_speed_mps": 1.103,
+   "start": [
+    11.807,
+    7.16
+   ],
+   "goal": [
+    0.937,
+    13.054
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 90,
+   "f0": 36,
+   "f1": 66,
+   "f_end": 84,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.471,
+   "start_goal_m": 3.821,
+   "human_speed_mps": 0.373,
+   "start": [
+    13.222,
+    8.153
+   ],
+   "goal": [
+    10.829,
+    11.132
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 94,
+   "f0": 84,
+   "f1": 114,
+   "f_end": 132,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.305,
+   "start_goal_m": 5.868,
+   "human_speed_mps": 0.525,
+   "start": [
+    2.618,
+    5.194
+   ],
+   "goal": [
+    6.288,
+    9.771
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 95,
+   "f0": 85,
+   "f1": 115,
+   "f_end": 133,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.882,
+   "start_goal_m": 6.123,
+   "human_speed_mps": 0.657,
+   "start": [
+    1.683,
+    4.779
+   ],
+   "goal": [
+    5.953,
+    9.168
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 105,
+   "f0": 130,
+   "f1": 160,
+   "f_end": 178,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.62,
+   "start_goal_m": 11.313,
+   "human_speed_mps": 0.968,
+   "start": [
+    3.552,
+    4.949
+   ],
+   "goal": [
+    14.079,
+    9.093
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 107,
+   "f0": 132,
+   "f1": 162,
+   "f_end": 180,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.821,
+   "start_goal_m": 10.693,
+   "human_speed_mps": 0.902,
+   "start": [
+    2.135,
+    4.531
+   ],
+   "goal": [
+    12.255,
+    7.983
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 116,
+   "f0": 190,
+   "f1": 220,
+   "f_end": 238,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.521,
+   "start_goal_m": 5.654,
+   "human_speed_mps": 0.543,
+   "start": [
+    2.595,
+    7.351
+   ],
+   "goal": [
+    6.244,
+    11.67
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 116,
+   "f0": 246,
+   "f1": 276,
+   "f_end": 294,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.545,
+   "start_goal_m": 3.123,
+   "human_speed_mps": 0.295,
+   "start": [
+    6.146,
+    12.267
+   ],
+   "goal": [
+    9.134,
+    13.174
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 117,
+   "f0": 200,
+   "f1": 230,
+   "f_end": 248,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.43,
+   "start_goal_m": 9.821,
+   "human_speed_mps": 0.953,
+   "start": [
+    3.753,
+    4.698
+   ],
+   "goal": [
+    9.468,
+    12.685
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 125,
+   "f0": 234,
+   "f1": 264,
+   "f_end": 282,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.397,
+   "start_goal_m": 8.15,
+   "human_speed_mps": 0.866,
+   "start": [
+    2.115,
+    4.487
+   ],
+   "goal": [
+    10.141,
+    5.902
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 144,
+   "f0": 351,
+   "f1": 381,
+   "f_end": 399,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.113,
+   "start_goal_m": 3.132,
+   "human_speed_mps": 0.426,
+   "start": [
+    3.073,
+    2.088
+   ],
+   "goal": [
+    6.135,
+    1.432
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 144,
+   "f0": 382,
+   "f1": 412,
+   "f_end": 430,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.596,
+   "start_goal_m": 8.857,
+   "human_speed_mps": 0.8,
+   "start": [
+    6.398,
+    1.432
+   ],
+   "goal": [
+    14.844,
+    4.099
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 147,
+   "f0": 356,
+   "f1": 386,
+   "f_end": 404,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.877,
+   "start_goal_m": 4.637,
+   "human_speed_mps": 0.49,
+   "start": [
+    2.748,
+    1.629
+   ],
+   "goal": [
+    7.384,
+    1.756
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 147,
+   "f0": 387,
+   "f1": 417,
+   "f_end": 435,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.424,
+   "start_goal_m": 8.346,
+   "human_speed_mps": 0.785,
+   "start": [
+    7.69,
+    1.79
+   ],
+   "goal": [
+    15.017,
+    5.788
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 164,
+   "f0": 105,
+   "f1": 135,
+   "f_end": 153,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.905,
+   "start_goal_m": 5.622,
+   "human_speed_mps": 0.492,
+   "start": [
+    4.967,
+    4.097
+   ],
+   "goal": [
+    6.412,
+    9.53
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 165,
+   "f0": 107,
+   "f1": 137,
+   "f_end": 155,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.999,
+   "start_goal_m": 7.279,
+   "human_speed_mps": 0.75,
+   "start": [
+    5.941,
+    3.386
+   ],
+   "goal": [
+    10.305,
+    9.212
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 167,
+   "f0": 128,
+   "f1": 158,
+   "f_end": 176,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.692,
+   "start_goal_m": 9.485,
+   "human_speed_mps": 0.808,
+   "start": [
+    12.454,
+    2.739
+   ],
+   "goal": [
+    6.636,
+    10.229
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 173,
+   "f0": 147,
+   "f1": 177,
+   "f_end": 195,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.024,
+   "start_goal_m": 5.625,
+   "human_speed_mps": 0.502,
+   "start": [
+    13.056,
+    3.556
+   ],
+   "goal": [
+    14.752,
+    8.919
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 198,
+   "f0": 241,
+   "f1": 271,
+   "f_end": 289,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.861,
+   "start_goal_m": 7.65,
+   "human_speed_mps": 0.655,
+   "start": [
+    12.286,
+    4.599
+   ],
+   "goal": [
+    7.408,
+    10.492
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 204,
+   "f0": 278,
+   "f1": 308,
+   "f_end": 326,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.76,
+   "start_goal_m": 5.375,
+   "human_speed_mps": 0.563,
+   "start": [
+    13.629,
+    1.868
+   ],
+   "goal": [
+    12.716,
+    7.164
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 209,
+   "f0": 305,
+   "f1": 335,
+   "f_end": 353,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.67,
+   "start_goal_m": 7.162,
+   "human_speed_mps": 0.639,
+   "start": [
+    8.369,
+    3.294
+   ],
+   "goal": [
+    10.628,
+    10.09
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 209,
+   "f0": 341,
+   "f1": 371,
+   "f_end": 389,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.082,
+   "start_goal_m": 3.001,
+   "human_speed_mps": 0.257,
+   "start": [
+    10.628,
+    10.312
+   ],
+   "goal": [
+    7.895,
+    11.55
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 209,
+   "f0": 392,
+   "f1": 422,
+   "f_end": 440,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.18,
+   "start_goal_m": 3.092,
+   "human_speed_mps": 0.265,
+   "start": [
+    6.604,
+    11.816
+   ],
+   "goal": [
+    3.576,
+    12.442
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 210,
+   "f0": 324,
+   "f1": 354,
+   "f_end": 372,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.402,
+   "start_goal_m": 11.334,
+   "human_speed_mps": 0.95,
+   "start": [
+    12.643,
+    1.674
+   ],
+   "goal": [
+    1.527,
+    3.886
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 211,
+   "f0": 326,
+   "f1": 356,
+   "f_end": 374,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.127,
+   "start_goal_m": 10.756,
+   "human_speed_mps": 1.011,
+   "start": [
+    4.693,
+    3.051
+   ],
+   "goal": [
+    1.08,
+    13.182
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 218,
+   "f0": 348,
+   "f1": 378,
+   "f_end": 396,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.426,
+   "start_goal_m": 8.301,
+   "human_speed_mps": 0.702,
+   "start": [
+    12.609,
+    3.556
+   ],
+   "goal": [
+    7.743,
+    10.281
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 220,
+   "f0": 360,
+   "f1": 390,
+   "f_end": 408,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.723,
+   "start_goal_m": 8.443,
+   "human_speed_mps": 0.81,
+   "start": [
+    12.075,
+    3.456
+   ],
+   "goal": [
+    8.781,
+    11.23
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 225,
+   "f0": 366,
+   "f1": 396,
+   "f_end": 414,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.534,
+   "start_goal_m": 9.345,
+   "human_speed_mps": 0.794,
+   "start": [
+    12.386,
+    2.133
+   ],
+   "goal": [
+    5.539,
+    8.493
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 228,
+   "f0": 377,
+   "f1": 407,
+   "f_end": 425,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.113,
+   "start_goal_m": 6.532,
+   "human_speed_mps": 0.593,
+   "start": [
+    13.841,
+    5.287
+   ],
+   "goal": [
+    11.173,
+    11.249
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 229,
+   "f0": 381,
+   "f1": 411,
+   "f_end": 429,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.477,
+   "start_goal_m": 8.209,
+   "human_speed_mps": 0.706,
+   "start": [
+    12.368,
+    2.836
+   ],
+   "goal": [
+    9.016,
+    10.33
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 242,
+   "f0": 38,
+   "f1": 68,
+   "f_end": 86,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.903,
+   "start_goal_m": 3.474,
+   "human_speed_mps": 0.575,
+   "start": [
+    13.697,
+    8.053
+   ],
+   "goal": [
+    11.701,
+    10.896
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 243,
+   "f0": 43,
+   "f1": 73,
+   "f_end": 91,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.884,
+   "start_goal_m": 3.02,
+   "human_speed_mps": 0.49,
+   "start": [
+    13.043,
+    8.278
+   ],
+   "goal": [
+    13.682,
+    11.23
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 244,
+   "f0": 44,
+   "f1": 74,
+   "f_end": 92,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.046,
+   "start_goal_m": 3.584,
+   "human_speed_mps": 0.504,
+   "start": [
+    13.003,
+    7.826
+   ],
+   "goal": [
+    11.255,
+    10.955
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 254,
+   "f0": 88,
+   "f1": 118,
+   "f_end": 136,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.497,
+   "start_goal_m": 12.386,
+   "human_speed_mps": 1.041,
+   "start": [
+    13.384,
+    4.161
+   ],
+   "goal": [
+    1.0,
+    3.966
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 255,
+   "f0": 91,
+   "f1": 121,
+   "f_end": 139,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.788,
+   "start_goal_m": 4.087,
+   "human_speed_mps": 0.399,
+   "start": [
+    12.87,
+    5.728
+   ],
+   "goal": [
+    8.783,
+    5.736
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 258,
+   "f0": 101,
+   "f1": 131,
+   "f_end": 149,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.589,
+   "start_goal_m": 7.44,
+   "human_speed_mps": 0.632,
+   "start": [
+    12.349,
+    6.295
+   ],
+   "goal": [
+    6.074,
+    10.291
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 258,
+   "f0": 132,
+   "f1": 162,
+   "f_end": 180,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.062,
+   "start_goal_m": 3.013,
+   "human_speed_mps": 0.339,
+   "start": [
+    5.847,
+    10.301
+   ],
+   "goal": [
+    2.869,
+    9.835
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 264,
+   "f0": 131,
+   "f1": 161,
+   "f_end": 179,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.266,
+   "start_goal_m": 4.674,
+   "human_speed_mps": 0.439,
+   "start": [
+    13.631,
+    6.341
+   ],
+   "goal": [
+    9.745,
+    3.744
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 264,
+   "f0": 162,
+   "f1": 192,
+   "f_end": 210,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.218,
+   "start_goal_m": 7.751,
+   "human_speed_mps": 0.685,
+   "start": [
+    9.621,
+    3.691
+   ],
+   "goal": [
+    1.907,
+    2.924
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 265,
+   "f0": 135,
+   "f1": 165,
+   "f_end": 183,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.675,
+   "start_goal_m": 12.566,
+   "human_speed_mps": 1.056,
+   "start": [
+    12.39,
+    6.882
+   ],
+   "goal": [
+    0.03,
+    4.617
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 272,
+   "f0": 171,
+   "f1": 201,
+   "f_end": 219,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.318,
+   "start_goal_m": 3.169,
+   "human_speed_mps": 0.276,
+   "start": [
+    10.727,
+    7.749
+   ],
+   "goal": [
+    13.846,
+    7.19
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 272,
+   "f0": 202,
+   "f1": 232,
+   "f_end": 250,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.928,
+   "start_goal_m": 5.334,
+   "human_speed_mps": 0.494,
+   "start": [
+    13.978,
+    7.213
+   ],
+   "goal": [
+    8.83,
+    8.609
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 291,
+   "f0": 265,
+   "f1": 295,
+   "f_end": 313,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.051,
+   "start_goal_m": 9.713,
+   "human_speed_mps": 0.838,
+   "start": [
+    12.234,
+    7.322
+   ],
+   "goal": [
+    2.791,
+    5.05
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 292,
+   "f0": 268,
+   "f1": 298,
+   "f_end": 316,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.686,
+   "start_goal_m": 10.021,
+   "human_speed_mps": 0.89,
+   "start": [
+    13.415,
+    8.325
+   ],
+   "goal": [
+    3.785,
+    11.098
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 302,
+   "f0": 281,
+   "f1": 311,
+   "f_end": 329,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 13.072,
+   "start_goal_m": 12.599,
+   "human_speed_mps": 1.089,
+   "start": [
+    12.789,
+    6.722
+   ],
+   "goal": [
+    0.316,
+    4.949
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 311,
+   "f0": 359,
+   "f1": 389,
+   "f_end": 407,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.599,
+   "start_goal_m": 3.038,
+   "human_speed_mps": 0.3,
+   "start": [
+    11.181,
+    9.614
+   ],
+   "goal": [
+    12.806,
+    7.047
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 314,
+   "f0": 306,
+   "f1": 336,
+   "f_end": 354,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.339,
+   "start_goal_m": 3.959,
+   "human_speed_mps": 0.362,
+   "start": [
+    12.928,
+    8.038
+   ],
+   "goal": [
+    9.174,
+    9.295
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 314,
+   "f0": 350,
+   "f1": 380,
+   "f_end": 398,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.23,
+   "start_goal_m": 3.093,
+   "human_speed_mps": 0.352,
+   "start": [
+    7.64,
+    9.885
+   ],
+   "goal": [
+    4.593,
+    10.416
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 316,
+   "f0": 319,
+   "f1": 349,
+   "f_end": 367,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 13.557,
+   "start_goal_m": 13.424,
+   "human_speed_mps": 1.13,
+   "start": [
+    14.164,
+    3.309
+   ],
+   "goal": [
+    0.775,
+    4.267
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 320,
+   "f0": 343,
+   "f1": 373,
+   "f_end": 391,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.613,
+   "start_goal_m": 3.508,
+   "human_speed_mps": 0.301,
+   "start": [
+    13.286,
+    7.384
+   ],
+   "goal": [
+    10.23,
+    9.107
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 320,
+   "f0": 393,
+   "f1": 423,
+   "f_end": 441,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.583,
+   "start_goal_m": 3.04,
+   "human_speed_mps": 0.299,
+   "start": [
+    9.194,
+    9.233
+   ],
+   "goal": [
+    8.746,
+    12.239
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 323,
+   "f0": 352,
+   "f1": 382,
+   "f_end": 400,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.158,
+   "start_goal_m": 10.348,
+   "human_speed_mps": 0.93,
+   "start": [
+    11.428,
+    6.086
+   ],
+   "goal": [
+    3.254,
+    12.431
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 327,
+   "f0": 361,
+   "f1": 391,
+   "f_end": 409,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 13.135,
+   "start_goal_m": 6.233,
+   "human_speed_mps": 1.095,
+   "start": [
+    12.844,
+    6.405
+   ],
+   "goal": [
+    12.672,
+    0.175
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 328,
+   "f0": 365,
+   "f1": 395,
+   "f_end": 413,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.6,
+   "start_goal_m": 11.179,
+   "human_speed_mps": 0.967,
+   "start": [
+    13.116,
+    6.826
+   ],
+   "goal": [
+    2.677,
+    2.825
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 335,
+   "f0": 395,
+   "f1": 425,
+   "f_end": 443,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.155,
+   "start_goal_m": 3.126,
+   "human_speed_mps": 0.263,
+   "start": [
+    13.129,
+    8.087
+   ],
+   "goal": [
+    10.579,
+    9.897
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 336,
+   "f0": 386,
+   "f1": 416,
+   "f_end": 434,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.391,
+   "start_goal_m": 6.209,
+   "human_speed_mps": 0.533,
+   "start": [
+    13.141,
+    5.677
+   ],
+   "goal": [
+    8.313,
+    9.582
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 348,
+   "f0": 52,
+   "f1": 82,
+   "f_end": 100,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.515,
+   "start_goal_m": 8.539,
+   "human_speed_mps": 0.793,
+   "start": [
+    3.923,
+    12.438
+   ],
+   "goal": [
+    0.426,
+    4.648
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 349,
+   "f0": 75,
+   "f1": 105,
+   "f_end": 123,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.27,
+   "start_goal_m": 9.0,
+   "human_speed_mps": 0.773,
+   "start": [
+    8.076,
+    12.277
+   ],
+   "goal": [
+    11.265,
+    3.861
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 350,
+   "f0": 55,
+   "f1": 85,
+   "f_end": 103,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.223,
+   "start_goal_m": 3.993,
+   "human_speed_mps": 0.352,
+   "start": [
+    9.169,
+    9.347
+   ],
+   "goal": [
+    11.635,
+    6.206
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 350,
+   "f0": 86,
+   "f1": 116,
+   "f_end": 134,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.677,
+   "start_goal_m": 4.299,
+   "human_speed_mps": 0.473,
+   "start": [
+    11.608,
+    6.108
+   ],
+   "goal": [
+    11.113,
+    1.838
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 362,
+   "f0": 136,
+   "f1": 166,
+   "f_end": 184,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 14.244,
+   "start_goal_m": 14.028,
+   "human_speed_mps": 1.187,
+   "start": [
+    4.032,
+    11.599
+   ],
+   "goal": [
+    12.305,
+    0.27
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 377,
+   "f0": 238,
+   "f1": 268,
+   "f_end": 286,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.483,
+   "start_goal_m": 7.279,
+   "human_speed_mps": 0.707,
+   "start": [
+    3.947,
+    11.445
+   ],
+   "goal": [
+    10.893,
+    9.269
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 378,
+   "f0": 234,
+   "f1": 264,
+   "f_end": 282,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.737,
+   "start_goal_m": 5.541,
+   "human_speed_mps": 0.478,
+   "start": [
+    4.649,
+    9.18
+   ],
+   "goal": [
+    10.157,
+    8.571
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 378,
+   "f0": 268,
+   "f1": 298,
+   "f_end": 316,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.635,
+   "start_goal_m": 3.212,
+   "human_speed_mps": 0.303,
+   "start": [
+    10.337,
+    8.839
+   ],
+   "goal": [
+    13.166,
+    7.319
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 381,
+   "f0": 243,
+   "f1": 273,
+   "f_end": 291,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.412,
+   "start_goal_m": 6.903,
+   "human_speed_mps": 0.618,
+   "start": [
+    10.481,
+    8.926
+   ],
+   "goal": [
+    3.841,
+    10.811
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 382,
+   "f0": 268,
+   "f1": 298,
+   "f_end": 316,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.658,
+   "start_goal_m": 8.277,
+   "human_speed_mps": 0.805,
+   "start": [
+    3.207,
+    12.189
+   ],
+   "goal": [
+    2.57,
+    3.936
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 395,
+   "f0": 342,
+   "f1": 372,
+   "f_end": 390,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.066,
+   "start_goal_m": 8.777,
+   "human_speed_mps": 0.755,
+   "start": [
+    7.778,
+    11.998
+   ],
+   "goal": [
+    1.568,
+    5.796
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 396,
+   "f0": 339,
+   "f1": 369,
+   "f_end": 387,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.337,
+   "start_goal_m": 4.212,
+   "human_speed_mps": 0.361,
+   "start": [
+    3.586,
+    9.977
+   ],
+   "goal": [
+    7.543,
+    8.533
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 397,
+   "f0": 50,
+   "f1": 80,
+   "f_end": 98,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.771,
+   "start_goal_m": 3.233,
+   "human_speed_mps": 0.314,
+   "start": [
+    9.041,
+    9.676
+   ],
+   "goal": [
+    11.285,
+    7.349
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 397,
+   "f0": 103,
+   "f1": 133,
+   "f_end": 151,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.574,
+   "start_goal_m": 3.183,
+   "human_speed_mps": 0.298,
+   "start": [
+    11.29,
+    7.136
+   ],
+   "goal": [
+    12.528,
+    4.204
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 398,
+   "f0": 52,
+   "f1": 82,
+   "f_end": 100,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.212,
+   "start_goal_m": 5.476,
+   "human_speed_mps": 0.518,
+   "start": [
+    6.846,
+    11.469
+   ],
+   "goal": [
+    1.79,
+    13.573
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 399,
+   "f0": 343,
+   "f1": 373,
+   "f_end": 391,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.85,
+   "start_goal_m": 3.162,
+   "human_speed_mps": 0.321,
+   "start": [
+    4.153,
+    12.021
+   ],
+   "goal": [
+    1.137,
+    11.07
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 403,
+   "f0": 119,
+   "f1": 149,
+   "f_end": 167,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.405,
+   "start_goal_m": 4.055,
+   "human_speed_mps": 0.534,
+   "start": [
+    6.618,
+    11.519
+   ],
+   "goal": [
+    5.314,
+    7.68
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 403,
+   "f0": 150,
+   "f1": 180,
+   "f_end": 198,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.571,
+   "start_goal_m": 7.502,
+   "human_speed_mps": 0.631,
+   "start": [
+    5.63,
+    7.629
+   ],
+   "goal": [
+    13.092,
+    8.407
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 404,
+   "f0": 155,
+   "f1": 185,
+   "f_end": 203,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.066,
+   "start_goal_m": 3.033,
+   "human_speed_mps": 0.256,
+   "start": [
+    6.595,
+    10.533
+   ],
+   "goal": [
+    9.224,
+    9.021
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 407,
+   "f0": 179,
+   "f1": 209,
+   "f_end": 227,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.668,
+   "start_goal_m": 4.854,
+   "human_speed_mps": 0.472,
+   "start": [
+    4.103,
+    9.044
+   ],
+   "goal": [
+    2.472,
+    4.473
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 408,
+   "f0": 253,
+   "f1": 283,
+   "f_end": 301,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.026,
+   "start_goal_m": 4.339,
+   "human_speed_mps": 0.419,
+   "start": [
+    7.058,
+    12.662
+   ],
+   "goal": [
+    9.001,
+    8.783
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 408,
+   "f0": 305,
+   "f1": 335,
+   "f_end": 353,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.099,
+   "start_goal_m": 3.298,
+   "human_speed_mps": 0.342,
+   "start": [
+    7.767,
+    9.753
+   ],
+   "goal": [
+    10.58,
+    8.031
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 409,
+   "f0": 290,
+   "f1": 320,
+   "f_end": 338,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.223,
+   "start_goal_m": 3.079,
+   "human_speed_mps": 0.269,
+   "start": [
+    7.143,
+    12.637
+   ],
+   "goal": [
+    7.9,
+    9.653
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 409,
+   "f0": 321,
+   "f1": 351,
+   "f_end": 369,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.617,
+   "start_goal_m": 7.301,
+   "human_speed_mps": 0.635,
+   "start": [
+    8.042,
+    9.47
+   ],
+   "goal": [
+    14.978,
+    7.192
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 414,
+   "f0": 353,
+   "f1": 383,
+   "f_end": 401,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.257,
+   "start_goal_m": 3.208,
+   "human_speed_mps": 0.271,
+   "start": [
+    11.073,
+    7.915
+   ],
+   "goal": [
+    7.913,
+    8.469
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 414,
+   "f0": 384,
+   "f1": 414,
+   "f_end": 432,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.038,
+   "start_goal_m": 3.929,
+   "human_speed_mps": 0.337,
+   "start": [
+    7.598,
+    8.571
+   ],
+   "goal": [
+    4.065,
+    10.292
+   ]
+  },
+  {
+   "recording": "students001",
+   "ped_id": 415,
+   "f0": 344,
+   "f1": 374,
+   "f_end": 392,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.311,
+   "start_goal_m": 6.138,
+   "human_speed_mps": 0.609,
+   "start": [
+    10.168,
+    10.214
+   ],
+   "goal": [
+    15.336,
+    6.903
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 3,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.852,
+   "start_goal_m": 8.42,
+   "human_speed_mps": 0.738,
+   "start": [
+    8.127,
+    6.097
+   ],
+   "goal": [
+    14.819,
+    11.207
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 4,
+   "f0": 52,
+   "f1": 82,
+   "f_end": 100,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.243,
+   "start_goal_m": 3.178,
+   "human_speed_mps": 0.27,
+   "start": [
+    4.981,
+    6.998
+   ],
+   "goal": [
+    8.099,
+    6.385
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 11,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.29,
+   "start_goal_m": 8.856,
+   "human_speed_mps": 0.774,
+   "start": [
+    2.202,
+    7.758
+   ],
+   "goal": [
+    11.055,
+    7.972
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 23,
+   "f0": 8,
+   "f1": 38,
+   "f_end": 56,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.178,
+   "start_goal_m": 9.805,
+   "human_speed_mps": 0.848,
+   "start": [
+    2.521,
+    4.945
+   ],
+   "goal": [
+    11.271,
+    9.371
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 25,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.403,
+   "start_goal_m": 10.014,
+   "human_speed_mps": 0.867,
+   "start": [
+    10.624,
+    10.769
+   ],
+   "goal": [
+    0.971,
+    8.102
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 37,
+   "f0": 47,
+   "f1": 77,
+   "f_end": 95,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.361,
+   "start_goal_m": 8.979,
+   "human_speed_mps": 0.863,
+   "start": [
+    13.043,
+    2.263
+   ],
+   "goal": [
+    4.094,
+    2.992
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 50,
+   "f0": 97,
+   "f1": 127,
+   "f_end": 145,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.64,
+   "start_goal_m": 6.48,
+   "human_speed_mps": 0.803,
+   "start": [
+    12.342,
+    9.126
+   ],
+   "goal": [
+    6.752,
+    5.849
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 51,
+   "f0": 98,
+   "f1": 128,
+   "f_end": 146,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.365,
+   "start_goal_m": 4.209,
+   "human_speed_mps": 0.364,
+   "start": [
+    11.72,
+    1.647
+   ],
+   "goal": [
+    7.685,
+    0.449
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 51,
+   "f0": 129,
+   "f1": 159,
+   "f_end": 177,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.029,
+   "start_goal_m": 5.646,
+   "human_speed_mps": 0.586,
+   "start": [
+    7.583,
+    0.349
+   ],
+   "goal": [
+    8.638,
+    5.895
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 54,
+   "f0": 119,
+   "f1": 149,
+   "f_end": 167,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.5,
+   "start_goal_m": 11.863,
+   "human_speed_mps": 1.042,
+   "start": [
+    12.107,
+    7.084
+   ],
+   "goal": [
+    1.878,
+    13.092
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 57,
+   "f0": 128,
+   "f1": 158,
+   "f_end": 176,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.213,
+   "start_goal_m": 11.996,
+   "human_speed_mps": 1.018,
+   "start": [
+    12.907,
+    7.242
+   ],
+   "goal": [
+    0.913,
+    6.99
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 67,
+   "f0": 171,
+   "f1": 201,
+   "f_end": 219,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.076,
+   "start_goal_m": 11.92,
+   "human_speed_mps": 1.006,
+   "start": [
+    12.648,
+    1.835
+   ],
+   "goal": [
+    1.626,
+    6.375
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 75,
+   "f0": 12,
+   "f1": 42,
+   "f_end": 60,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.938,
+   "start_goal_m": 3.607,
+   "human_speed_mps": 0.328,
+   "start": [
+    1.726,
+    8.425
+   ],
+   "goal": [
+    5.262,
+    7.713
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 75,
+   "f0": 51,
+   "f1": 81,
+   "f_end": 99,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.141,
+   "start_goal_m": 3.075,
+   "human_speed_mps": 0.262,
+   "start": [
+    5.427,
+    7.476
+   ],
+   "goal": [
+    8.428,
+    6.805
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 76,
+   "f0": 13,
+   "f1": 43,
+   "f_end": 61,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.86,
+   "start_goal_m": 6.647,
+   "human_speed_mps": 0.572,
+   "start": [
+    1.833,
+    7.797
+   ],
+   "goal": [
+    8.459,
+    8.322
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 83,
+   "f0": 52,
+   "f1": 82,
+   "f_end": 100,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 13.435,
+   "start_goal_m": 11.859,
+   "human_speed_mps": 1.12,
+   "start": [
+    12.863,
+    10.832
+   ],
+   "goal": [
+    6.011,
+    1.152
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 86,
+   "f0": 62,
+   "f1": 92,
+   "f_end": 110,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.879,
+   "start_goal_m": 11.851,
+   "human_speed_mps": 1.073,
+   "start": [
+    2.957,
+    3.744
+   ],
+   "goal": [
+    14.638,
+    5.741
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 87,
+   "f0": 79,
+   "f1": 109,
+   "f_end": 127,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.129,
+   "start_goal_m": 10.079,
+   "human_speed_mps": 0.927,
+   "start": [
+    2.526,
+    7.527
+   ],
+   "goal": [
+    12.488,
+    9.061
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 91,
+   "f0": 95,
+   "f1": 125,
+   "f_end": 143,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.675,
+   "start_goal_m": 12.117,
+   "human_speed_mps": 1.056,
+   "start": [
+    2.408,
+    5.493
+   ],
+   "goal": [
+    14.525,
+    5.476
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 92,
+   "f0": 99,
+   "f1": 129,
+   "f_end": 147,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.292,
+   "start_goal_m": 11.121,
+   "human_speed_mps": 0.941,
+   "start": [
+    2.14,
+    7.464
+   ],
+   "goal": [
+    13.227,
+    8.333
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 93,
+   "f0": 102,
+   "f1": 132,
+   "f_end": 150,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.246,
+   "start_goal_m": 10.597,
+   "human_speed_mps": 1.021,
+   "start": [
+    3.084,
+    6.462
+   ],
+   "goal": [
+    12.498,
+    11.328
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 96,
+   "f0": 118,
+   "f1": 148,
+   "f_end": 166,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.798,
+   "start_goal_m": 9.595,
+   "human_speed_mps": 0.9,
+   "start": [
+    2.4,
+    6.468
+   ],
+   "goal": [
+    11.555,
+    9.341
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 104,
+   "f0": 167,
+   "f1": 197,
+   "f_end": 215,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.332,
+   "start_goal_m": 3.56,
+   "human_speed_mps": 0.694,
+   "start": [
+    2.518,
+    6.33
+   ],
+   "goal": [
+    5.888,
+    7.477
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 110,
+   "f0": 192,
+   "f1": 222,
+   "f_end": 240,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.678,
+   "start_goal_m": 9.893,
+   "human_speed_mps": 0.89,
+   "start": [
+    2.113,
+    7.852
+   ],
+   "goal": [
+    11.669,
+    10.412
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 122,
+   "f0": 228,
+   "f1": 258,
+   "f_end": 276,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.134,
+   "start_goal_m": 9.884,
+   "human_speed_mps": 0.928,
+   "start": [
+    11.601,
+    5.567
+   ],
+   "goal": [
+    3.431,
+    11.129
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 124,
+   "f0": 231,
+   "f1": 261,
+   "f_end": 279,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.536,
+   "start_goal_m": 11.154,
+   "human_speed_mps": 0.961,
+   "start": [
+    11.455,
+    6.14
+   ],
+   "goal": [
+    2.303,
+    12.516
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 131,
+   "f0": 238,
+   "f1": 268,
+   "f_end": 286,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.696,
+   "start_goal_m": 12.388,
+   "human_speed_mps": 1.058,
+   "start": [
+    10.555,
+    4.821
+   ],
+   "goal": [
+    1.553,
+    13.33
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 134,
+   "f0": 241,
+   "f1": 271,
+   "f_end": 289,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.967,
+   "start_goal_m": 8.486,
+   "human_speed_mps": 0.747,
+   "start": [
+    11.682,
+    5.638
+   ],
+   "goal": [
+    5.283,
+    11.21
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 143,
+   "f0": 279,
+   "f1": 309,
+   "f_end": 327,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.61,
+   "start_goal_m": 11.157,
+   "human_speed_mps": 0.968,
+   "start": [
+    11.897,
+    10.581
+   ],
+   "goal": [
+    1.11,
+    7.731
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 145,
+   "f0": 283,
+   "f1": 313,
+   "f_end": 331,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.645,
+   "start_goal_m": 11.434,
+   "human_speed_mps": 1.054,
+   "start": [
+    11.496,
+    10.973
+   ],
+   "goal": [
+    1.275,
+    5.849
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 156,
+   "f0": 330,
+   "f1": 360,
+   "f_end": 378,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.801,
+   "start_goal_m": 8.058,
+   "human_speed_mps": 0.733,
+   "start": [
+    12.039,
+    6.415
+   ],
+   "goal": [
+    4.532,
+    9.344
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 158,
+   "f0": 335,
+   "f1": 365,
+   "f_end": 383,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.344,
+   "start_goal_m": 8.419,
+   "human_speed_mps": 0.862,
+   "start": [
+    11.765,
+    5.89
+   ],
+   "goal": [
+    4.247,
+    9.68
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 168,
+   "f0": 369,
+   "f1": 399,
+   "f_end": 417,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.895,
+   "start_goal_m": 11.334,
+   "human_speed_mps": 0.991,
+   "start": [
+    2.424,
+    5.827
+   ],
+   "goal": [
+    12.848,
+    10.275
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 169,
+   "f0": 377,
+   "f1": 407,
+   "f_end": 425,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.447,
+   "start_goal_m": 5.93,
+   "human_speed_mps": 0.621,
+   "start": [
+    1.939,
+    7.447
+   ],
+   "goal": [
+    7.3,
+    9.981
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 169,
+   "f0": 408,
+   "f1": 438,
+   "f_end": 456,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.143,
+   "start_goal_m": 5.589,
+   "human_speed_mps": 0.512,
+   "start": [
+    7.436,
+    9.935
+   ],
+   "goal": [
+    11.97,
+    13.202
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 178,
+   "f0": 409,
+   "f1": 439,
+   "f_end": 457,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 15.067,
+   "start_goal_m": 12.953,
+   "human_speed_mps": 1.256,
+   "start": [
+    2.865,
+    4.765
+   ],
+   "goal": [
+    14.964,
+    9.39
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 179,
+   "f0": 413,
+   "f1": 443,
+   "f_end": 461,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.572,
+   "start_goal_m": 7.727,
+   "human_speed_mps": 0.714,
+   "start": [
+    11.474,
+    8.135
+   ],
+   "goal": [
+    3.747,
+    8.17
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 179,
+   "f0": 444,
+   "f1": 474,
+   "f_end": 492,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.518,
+   "start_goal_m": 3.552,
+   "human_speed_mps": 0.377,
+   "start": [
+    3.76,
+    8.329
+   ],
+   "goal": [
+    0.299,
+    7.529
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 181,
+   "f0": 419,
+   "f1": 449,
+   "f_end": 467,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 13.255,
+   "start_goal_m": 11.7,
+   "human_speed_mps": 1.105,
+   "start": [
+    2.715,
+    5.513
+   ],
+   "goal": [
+    11.897,
+    12.764
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 189,
+   "f0": 449,
+   "f1": 479,
+   "f_end": 497,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.762,
+   "start_goal_m": 11.688,
+   "human_speed_mps": 0.98,
+   "start": [
+    2.253,
+    5.403
+   ],
+   "goal": [
+    13.938,
+    5.619
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 190,
+   "f0": 450,
+   "f1": 480,
+   "f_end": 498,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.142,
+   "start_goal_m": 12.037,
+   "human_speed_mps": 1.012,
+   "start": [
+    1.971,
+    4.292
+   ],
+   "goal": [
+    13.985,
+    5.036
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 191,
+   "f0": 452,
+   "f1": 482,
+   "f_end": 500,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.564,
+   "start_goal_m": 11.705,
+   "human_speed_mps": 1.047,
+   "start": [
+    13.2,
+    3.67
+   ],
+   "goal": [
+    4.188,
+    11.141
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 192,
+   "f0": 456,
+   "f1": 486,
+   "f_end": 504,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.291,
+   "start_goal_m": 10.606,
+   "human_speed_mps": 0.941,
+   "start": [
+    12.444,
+    5.573
+   ],
+   "goal": [
+    3.862,
+    11.806
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 193,
+   "f0": 460,
+   "f1": 490,
+   "f_end": 508,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.953,
+   "start_goal_m": 10.553,
+   "human_speed_mps": 0.913,
+   "start": [
+    2.638,
+    7.909
+   ],
+   "goal": [
+    12.007,
+    12.766
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 198,
+   "f0": 464,
+   "f1": 494,
+   "f_end": 512,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.97,
+   "start_goal_m": 8.92,
+   "human_speed_mps": 0.831,
+   "start": [
+    11.995,
+    8.83
+   ],
+   "goal": [
+    3.501,
+    11.556
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 203,
+   "f0": 485,
+   "f1": 515,
+   "f_end": 533,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.236,
+   "start_goal_m": 7.146,
+   "human_speed_mps": 0.603,
+   "start": [
+    1.936,
+    4.32
+   ],
+   "goal": [
+    9.082,
+    4.299
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 204,
+   "f0": 484,
+   "f1": 514,
+   "f_end": 532,
+   "set": "heldout",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.92,
+   "start_goal_m": 8.201,
+   "human_speed_mps": 0.827,
+   "start": [
+    10.789,
+    4.395
+   ],
+   "goal": [
+    3.694,
+    8.509
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 217,
+   "f0": 13,
+   "f1": 43,
+   "f_end": 61,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.428,
+   "start_goal_m": 3.262,
+   "human_speed_mps": 0.536,
+   "start": [
+    7.888,
+    4.965
+   ],
+   "goal": [
+    9.572,
+    2.171
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 217,
+   "f0": 44,
+   "f1": 74,
+   "f_end": 92,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.784,
+   "start_goal_m": 8.475,
+   "human_speed_mps": 0.899,
+   "start": [
+    9.672,
+    1.602
+   ],
+   "goal": [
+    2.838,
+    6.614
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 219,
+   "f0": 7,
+   "f1": 37,
+   "f_end": 55,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.62,
+   "start_goal_m": 5.194,
+   "human_speed_mps": 0.552,
+   "start": [
+    7.268,
+    3.471
+   ],
+   "goal": [
+    11.318,
+    0.218
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 219,
+   "f0": 38,
+   "f1": 68,
+   "f_end": 86,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.243,
+   "start_goal_m": 7.471,
+   "human_speed_mps": 0.687,
+   "start": [
+    11.329,
+    0.211
+   ],
+   "goal": [
+    5.769,
+    5.201
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 220,
+   "f0": 8,
+   "f1": 38,
+   "f_end": 56,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.907,
+   "start_goal_m": 3.035,
+   "human_speed_mps": 0.409,
+   "start": [
+    8.014,
+    4.197
+   ],
+   "goal": [
+    10.193,
+    2.084
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 220,
+   "f0": 39,
+   "f1": 69,
+   "f_end": 87,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.922,
+   "start_goal_m": 6.208,
+   "human_speed_mps": 0.744,
+   "start": [
+    10.248,
+    1.908
+   ],
+   "goal": [
+    5.466,
+    5.866
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 221,
+   "f0": 70,
+   "f1": 100,
+   "f_end": 118,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.325,
+   "start_goal_m": 6.209,
+   "human_speed_mps": 0.527,
+   "start": [
+    1.4,
+    8.075
+   ],
+   "goal": [
+    7.282,
+    6.086
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 228,
+   "f0": 96,
+   "f1": 126,
+   "f_end": 144,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.441,
+   "start_goal_m": 11.491,
+   "human_speed_mps": 1.037,
+   "start": [
+    9.56,
+    11.297
+   ],
+   "goal": [
+    7.538,
+    -0.015
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 231,
+   "f0": 122,
+   "f1": 152,
+   "f_end": 170,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.637,
+   "start_goal_m": 9.321,
+   "human_speed_mps": 0.803,
+   "start": [
+    10.056,
+    10.726
+   ],
+   "goal": [
+    1.137,
+    8.019
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 243,
+   "f0": 205,
+   "f1": 235,
+   "f_end": 253,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.097,
+   "start_goal_m": 8.01,
+   "human_speed_mps": 0.675,
+   "start": [
+    1.651,
+    7.426
+   ],
+   "goal": [
+    9.476,
+    9.14
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 256,
+   "f0": 274,
+   "f1": 304,
+   "f_end": 322,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.45,
+   "start_goal_m": 5.533,
+   "human_speed_mps": 0.621,
+   "start": [
+    0.759,
+    7.558
+   ],
+   "goal": [
+    4.864,
+    3.848
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 256,
+   "f0": 311,
+   "f1": 341,
+   "f_end": 359,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.044,
+   "start_goal_m": 3.13,
+   "human_speed_mps": 0.337,
+   "start": [
+    4.552,
+    4.085
+   ],
+   "goal": [
+    7.348,
+    5.491
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 259,
+   "f0": 285,
+   "f1": 315,
+   "f_end": 333,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.72,
+   "start_goal_m": 5.541,
+   "human_speed_mps": 0.477,
+   "start": [
+    1.827,
+    7.439
+   ],
+   "goal": [
+    7.086,
+    9.182
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 259,
+   "f0": 316,
+   "f1": 346,
+   "f_end": 364,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.772,
+   "start_goal_m": 4.554,
+   "human_speed_mps": 0.398,
+   "start": [
+    7.111,
+    9.181
+   ],
+   "goal": [
+    11.657,
+    8.915
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 260,
+   "f0": 325,
+   "f1": 355,
+   "f_end": 373,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.265,
+   "start_goal_m": 11.657,
+   "human_speed_mps": 1.022,
+   "start": [
+    2.697,
+    6.304
+   ],
+   "goal": [
+    14.223,
+    8.048
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 277,
+   "f0": 280,
+   "f1": 310,
+   "f_end": 328,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.116,
+   "start_goal_m": 11.841,
+   "human_speed_mps": 1.01,
+   "start": [
+    11.803,
+    8.817
+   ],
+   "goal": [
+    0.434,
+    5.506
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 282,
+   "f0": 378,
+   "f1": 408,
+   "f_end": 426,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.968,
+   "start_goal_m": 10.92,
+   "human_speed_mps": 0.914,
+   "start": [
+    11.807,
+    3.739
+   ],
+   "goal": [
+    0.887,
+    3.827
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 286,
+   "f0": 392,
+   "f1": 422,
+   "f_end": 440,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 12.897,
+   "start_goal_m": 12.676,
+   "human_speed_mps": 1.075,
+   "start": [
+    13.953,
+    8.055
+   ],
+   "goal": [
+    1.317,
+    7.052
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 316,
+   "f0": 73,
+   "f1": 103,
+   "f_end": 121,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.46,
+   "start_goal_m": 3.107,
+   "human_speed_mps": 0.538,
+   "start": [
+    9.504,
+    8.53
+   ],
+   "goal": [
+    12.061,
+    6.765
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 317,
+   "f0": 60,
+   "f1": 90,
+   "f_end": 108,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.295,
+   "start_goal_m": 4.301,
+   "human_speed_mps": 0.441,
+   "start": [
+    9.146,
+    10.407
+   ],
+   "goal": [
+    7.888,
+    6.294
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 321,
+   "f0": 208,
+   "f1": 238,
+   "f_end": 256,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.949,
+   "start_goal_m": 5.701,
+   "human_speed_mps": 0.496,
+   "start": [
+    10.318,
+    11.797
+   ],
+   "goal": [
+    6.842,
+    7.279
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 321,
+   "f0": 239,
+   "f1": 269,
+   "f_end": 287,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.813,
+   "start_goal_m": 7.12,
+   "human_speed_mps": 0.651,
+   "start": [
+    6.817,
+    7.16
+   ],
+   "goal": [
+    0.438,
+    3.999
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 322,
+   "f0": 226,
+   "f1": 256,
+   "f_end": 274,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.133,
+   "start_goal_m": 4.9,
+   "human_speed_mps": 0.594,
+   "start": [
+    10.476,
+    11.357
+   ],
+   "goal": [
+    6.173,
+    9.014
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 323,
+   "f0": 226,
+   "f1": 256,
+   "f_end": 274,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.173,
+   "start_goal_m": 5.902,
+   "human_speed_mps": 0.848,
+   "start": [
+    7.422,
+    10.795
+   ],
+   "goal": [
+    13.228,
+    11.857
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 327,
+   "f0": 267,
+   "f1": 297,
+   "f_end": 315,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.592,
+   "start_goal_m": 3.058,
+   "human_speed_mps": 0.633,
+   "start": [
+    5.351,
+    9.907
+   ],
+   "goal": [
+    3.041,
+    11.91
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 328,
+   "f0": 289,
+   "f1": 319,
+   "f_end": 337,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.961,
+   "start_goal_m": 8.201,
+   "human_speed_mps": 0.83,
+   "start": [
+    3.62,
+    11.975
+   ],
+   "goal": [
+    11.367,
+    9.282
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 330,
+   "f0": 319,
+   "f1": 349,
+   "f_end": 367,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.244,
+   "start_goal_m": 4.571,
+   "human_speed_mps": 0.437,
+   "start": [
+    6.164,
+    10.194
+   ],
+   "goal": [
+    2.65,
+    7.271
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 333,
+   "f0": 369,
+   "f1": 399,
+   "f_end": 417,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 7.283,
+   "start_goal_m": 6.512,
+   "human_speed_mps": 0.607,
+   "start": [
+    6.936,
+    10.87
+   ],
+   "goal": [
+    10.389,
+    5.348
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 334,
+   "f0": 352,
+   "f1": 382,
+   "f_end": 400,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.619,
+   "start_goal_m": 3.072,
+   "human_speed_mps": 0.385,
+   "start": [
+    4.598,
+    11.952
+   ],
+   "goal": [
+    1.57,
+    12.473
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 341,
+   "f0": 104,
+   "f1": 134,
+   "f_end": 152,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 8.394,
+   "start_goal_m": 7.797,
+   "human_speed_mps": 0.699,
+   "start": [
+    11.567,
+    12.408
+   ],
+   "goal": [
+    14.922,
+    5.37
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 347,
+   "f0": 160,
+   "f1": 190,
+   "f_end": 208,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 6.791,
+   "start_goal_m": 4.821,
+   "human_speed_mps": 0.566,
+   "start": [
+    9.697,
+    10.564
+   ],
+   "goal": [
+    13.993,
+    8.377
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 354,
+   "f0": 290,
+   "f1": 320,
+   "f_end": 338,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.352,
+   "start_goal_m": 3.192,
+   "human_speed_mps": 0.279,
+   "start": [
+    12.094,
+    11.274
+   ],
+   "goal": [
+    11.639,
+    8.114
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 355,
+   "f0": 297,
+   "f1": 327,
+   "f_end": 345,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.181,
+   "start_goal_m": 3.961,
+   "human_speed_mps": 0.348,
+   "start": [
+    12.361,
+    11.153
+   ],
+   "goal": [
+    11.185,
+    7.371
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 364,
+   "f0": 403,
+   "f1": 433,
+   "f_end": 451,
+   "set": "straddle",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.304,
+   "start_goal_m": 9.998,
+   "human_speed_mps": 0.859,
+   "start": [
+    13.968,
+    11.173
+   ],
+   "goal": [
+    4.396,
+    8.284
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 376,
+   "f0": 203,
+   "f1": 233,
+   "f_end": 251,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.157,
+   "start_goal_m": 3.062,
+   "human_speed_mps": 0.263,
+   "start": [
+    14.164,
+    8.684
+   ],
+   "goal": [
+    11.102,
+    8.735
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 376,
+   "f0": 234,
+   "f1": 264,
+   "f_end": 282,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 3.394,
+   "start_goal_m": 3.351,
+   "human_speed_mps": 0.283,
+   "start": [
+    11.026,
+    8.734
+   ],
+   "goal": [
+    7.729,
+    8.136
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 376,
+   "f0": 285,
+   "f1": 315,
+   "f_end": 333,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 4.365,
+   "start_goal_m": 3.135,
+   "human_speed_mps": 0.364,
+   "start": [
+    7.553,
+    7.992
+   ],
+   "goal": [
+    4.696,
+    9.284
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 411,
+   "f0": 53,
+   "f1": 83,
+   "f_end": 101,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 5.669,
+   "start_goal_m": 5.342,
+   "human_speed_mps": 0.472,
+   "start": [
+    8.153,
+    3.079
+   ],
+   "goal": [
+    11.365,
+    7.347
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 423,
+   "f0": 174,
+   "f1": 204,
+   "f_end": 222,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 9.855,
+   "start_goal_m": 9.318,
+   "human_speed_mps": 0.821,
+   "start": [
+    10.389,
+    5.484
+   ],
+   "goal": [
+    1.073,
+    5.704
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 425,
+   "f0": 180,
+   "f1": 210,
+   "f_end": 228,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 11.264,
+   "start_goal_m": 11.104,
+   "human_speed_mps": 0.939,
+   "start": [
+    12.234,
+    4.575
+   ],
+   "goal": [
+    1.349,
+    6.765
+   ]
+  },
+  {
+   "recording": "students003",
+   "ped_id": 426,
+   "f0": 180,
+   "f1": 210,
+   "f_end": 228,
+   "set": "seen",
+   "window_s": 12.0,
+   "time_limit_s": 19.2,
+   "recording_after_start_s": 19.2,
+   "human_path_m": 10.704,
+   "start_goal_m": 10.173,
+   "human_speed_mps": 0.892,
+   "start": [
+    10.445,
+    5.437
+   ],
+   "goal": [
+    0.337,
+    6.587
+   ]
+  }
+ ]
+}

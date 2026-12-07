@@ -1,0 +1,22 @@
+# The robot: one definition for the simulator and the MPPI planner's internal model.
+imports: [common_params.yaml]
+
+# A collision is a centre distance < robot.eval_radius + pedestrian.eval_radius (0.4 m).
+# The planner keeps 0.6 m (plan radii), i.e. a 0.1 m buffer per agent.
+robot:
+  model: differential_drive   # unicycle: x += v cos(th) dt, y += v sin(th) dt, th += w dt
+  dim_state: 3                # (x, y, yaw)
+  dim_control: 2              # (v, omega)
+  dim_euclid: 2               # (x, y)
+  control_limit:              # rows: [min, max]
+    - [-0.3, 1.2]             # v [m/s]; reverse up to 0.3 m/s. People in univ walk 0.26-1.26 m/s (median 0.66)
+    - [-1.5, 1.5]             # omega [rad/s]
+  min_acceleration:
+    linear: -1.0              # [m/s^2]
+    angular: -3.2             # [rad/s^2]
+  max_acceleration:
+    linear: 1.0
+    angular: 3.2
+  plan_radius: 0.3            # [m]
+  eval_radius: 0.2            # [m]
+  goal_tolerance: 0.3         # [m] position only; the goal heading is not checked

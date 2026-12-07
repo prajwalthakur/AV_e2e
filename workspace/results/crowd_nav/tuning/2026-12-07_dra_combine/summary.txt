@@ -1,0 +1,54 @@
+80 episodes; min_clearance = median, others = mean. all_risky = share of solves where every rollout
+is risky (union runs: union > 0.2; sum runs: sum > 0.2, not comparable one-to-one).
+
+run                     reached        collided collision_steps   min_clearance   time_vs_human          abs_dw       all_risky    not-passive ev (ep, steps) passive ev  eta med
+vanilla_seed0             0.938           0.400           2.788           0.100           0.800           1.235             nan                   13 (12, 32)         32     1.51
+vanilla_seed1             0.875           0.450           3.750           0.086           0.816           1.206             nan                    10 (7, 22)         42     1.56
+union_seed0               0.988           0.400           1.762           0.081           0.651           1.179           0.383                   21 (19, 56)         20     1.14
+union_seed1               0.988           0.487           1.925           0.015           0.676           1.167           0.411                   22 (20, 65)         26     1.12
+sum_seed0                 0.950           0.463           2.975           0.068           0.687           1.193           0.389                   18 (17, 48)         38     1.12
+sum_seed1                 0.975           0.450           2.250           0.036           0.703           1.184           0.400                   25 (21, 64)         26     1.12
+
+Paired differences A - B (mean [95% CI]); * = CI excludes 0
+  collided
+    sum_seed0    - union_seed0      +0.062 [  -0.013,   +0.150]
+    sum_seed1    - union_seed1      -0.037 [  -0.113,   +0.037]
+    union_seed0  - vanilla_seed0    +0.000 [  -0.100,   +0.087]
+    sum_seed0    - vanilla_seed0    +0.062 [  -0.025,   +0.150]
+    union_seed1  - vanilla_seed1    +0.037 [  -0.062,   +0.150]
+    sum_seed1    - vanilla_seed1    +0.000 [  -0.113,   +0.113]
+  collision_steps
+    sum_seed0    - union_seed0      +1.212 [  +0.300,   +2.300] *
+    sum_seed1    - union_seed1      +0.325 [  -0.338,   +1.062]
+    union_seed0  - vanilla_seed0    -1.025 [  -2.300,   -0.037] *
+    sum_seed0    - vanilla_seed0    +0.188 [  -0.963,   +1.275]
+    union_seed1  - vanilla_seed1    -1.825 [  -3.275,   -0.612] *
+    sum_seed1    - vanilla_seed1    -1.500 [  -2.888,   -0.287] *
+  reached
+    sum_seed0    - union_seed0      -0.037 [  -0.087,   +0.000]
+    sum_seed1    - union_seed1      -0.013 [  -0.037,   +0.000]
+    union_seed0  - vanilla_seed0    +0.050 [  +0.013,   +0.100] *
+    sum_seed0    - vanilla_seed0    +0.013 [  -0.025,   +0.062]
+    union_seed1  - vanilla_seed1    +0.113 [  +0.050,   +0.188] *
+    sum_seed1    - vanilla_seed1    +0.100 [  +0.037,   +0.175] *
+  min_clearance
+    sum_seed0    - union_seed0      -0.020 [  -0.051,   +0.010]
+    sum_seed1    - union_seed1      +0.008 [  -0.018,   +0.034]
+    union_seed0  - vanilla_seed0    -0.006 [  -0.045,   +0.034]
+    sum_seed0    - vanilla_seed0    -0.026 [  -0.065,   +0.012]
+    union_seed1  - vanilla_seed1    -0.020 [  -0.067,   +0.021]
+    sum_seed1    - vanilla_seed1    -0.012 [  -0.058,   +0.033]
+  time_vs_human
+    sum_seed0    - union_seed0      +0.040 [  +0.010,   +0.075] *
+    sum_seed1    - union_seed1      +0.036 [  +0.010,   +0.064] *
+    union_seed0  - vanilla_seed0    -0.153 [  -0.209,   -0.104] *
+    sum_seed0    - vanilla_seed0    -0.117 [  -0.157,   -0.079] *
+    union_seed1  - vanilla_seed1    -0.160 [  -0.222,   -0.105] *
+    sum_seed1    - vanilla_seed1    -0.133 [  -0.187,   -0.084] *
+  abs_dw
+    sum_seed0    - union_seed0      +0.014 [  -0.026,   +0.052]
+    sum_seed1    - union_seed1      +0.017 [  -0.021,   +0.056]
+    union_seed0  - vanilla_seed0    -0.056 [  -0.118,   +0.010]
+    sum_seed0    - vanilla_seed0    -0.042 [  -0.103,   +0.022]
+    union_seed1  - vanilla_seed1    -0.039 [  -0.090,   +0.013]
+    sum_seed1    - vanilla_seed1    -0.022 [  -0.080,   +0.038]

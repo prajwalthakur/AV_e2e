@@ -1,0 +1,27 @@
+
+dra_thr0.2_hard500: 80 episodes, 44 with a collision, 61 collision events, 206 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          27    107    0.16    1.7       nan
+  unforeseen        0      0
+  late              3      8    0.87    0.7      1.00
+  trapped          17     56    0.67    3.0      0.99
+  accepted         14     35    0.60    3.1      0.67
+  events -> results/crowd_nav/tuning/2026-12-07_dra_stepA/dra_thr0.2_hard500/collision_events.csv
+
+dra_thr0.2_hard2000: 80 episodes, 44 with a collision, 61 collision events, 206 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          27    107    0.16    1.7       nan
+  unforeseen        0      0
+  late              3      8    0.87    0.7      1.00
+  trapped          17     56    0.67    3.0      0.99
+  accepted         14     35    0.60    3.1      0.67
+  events -> results/crowd_nav/tuning/2026-12-07_dra_stepA/dra_thr0.2_hard2000/collision_events.csv
+
+dra_thr0.2_hard10000: 80 episodes, 44 with a collision, 61 collision events, 206 collision steps
+  category     events  steps  mean v lead s risky@1st
+  passive          27    107    0.16    1.7       nan
+  unforeseen        0      0
+  late              3      8    0.87    0.7      1.00
+  trapped          17     56    0.67    3.0      0.99
+  accepted         14     35    0.60    3.1      0.67
+  events -> results/crowd_nav/tuning/2026-12-07_dra_stepA/dra_thr0.2_hard10000/collision_events.csv

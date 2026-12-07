@@ -1,0 +1,20 @@
+# Shared by the simulator and the MPPI planner (imported by robot_config.yaml).
+
+common:
+  dt: 0.2                     # [s] control period = sim step = planner step
+  horizon: 20                 # planner steps (20 x 0.2 s = 4.0 s); predictions are made for these steps
+
+# People. Two radii (see robot_config.yaml):
+#   plan_radius - used by the planner (collision probability); conservative
+#   eval_radius - used to count collisions and clearance; close to body size
+pedestrian:
+  plan_radius: 0.3            # [m] (as in the DRA-MPPI paper, conservative radius)
+  eval_radius: 0.2            # [m] (collision check)
+
+# Process-wide JAX settings, applied by config/jax_setup.configure_jax() at program start
+# (the sim and the planner run in the same process).
+jax:
+  enable_x64: true            # float64 everywhere (sim and planner); the sim checks it is on
+  debug_nans: false           # true in tests: raise at the operation that produced a NaN
+  preallocate: false          # don't reserve GPU memory up front (4 GB card, parallel runs)
+  platform: null              # null = JAX chooses (GPU if present); "cpu" to force the CPU

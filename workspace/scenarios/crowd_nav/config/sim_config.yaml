@@ -1,0 +1,100 @@
+# Crowd-navigation scenario: ETH/UCY replay in which the robot replaces one recorded pedestrian.
+# All paths are relative to the project root (the folder that contains scenarios/).
+# dt, horizon, pedestrian radii and the robot come from robot_config.yaml / common_params.yaml,
+# shared with the MPPI planner (mppi_config.yaml). Load with
+# scenarios.crowd_nav.config.config_loader.load_config.
+imports: [robot_config.yaml]
+
+seed: 0
+
+# ---------------------------------------------------------------- data
+data:
+  raw_dir: adaptive-prediction/experiments/pedestrians/raw
+  scene: univ                 # eth | hotel | univ | zara1 | zara2
+  # Raw files that make up each scene (univ has two recordings).
+  scene_files:
+    eth:   [biwi_eth]
+    hotel: [biwi_hotel]
+    univ:  [students001, students003]
+    zara1: [crowds_zara01]
+    zara2: [crowds_zara02]
+  dt: 0.4                     # seconds between annotated frames
+  frame_step: 10              # raw frame-id step between annotated frames
+  # First held-back row of each recording: the scene's own Trajectron++ checkpoint trained
+  # on rows [0, value) (old trajdata TRAINVAL_FRAME_SPLITS); test episodes come from the rest.
+  train_rows_end:
+    biwi_eth: 946
+    biwi_hotel: 1440
+    students001: 355
+    students003: 432
+    crowds_zara01: 711
+    crowds_zara02: 841
+
+# ---------------------------------------------------------------- Trajectron++ predictions
+# Produced by scenarios/crowd_nav/utils/predict_tpp.py (run with scenarios/crowd_nav/utils/run_tpp.sh).
+tpp:
+  checkpoint_dir: adaptive-prediction/experiments/pedestrians/kf_models
+  epoch: 5
+  # Per-episode predictions with the replaced pedestrian removed from everyone's neighbours.
+  out_dir: results/crowd_nav/tpp_predictions_filtered
+  batch_size: 256
+  num_workers: 12             # processes that build trajdata items
+
+# ---------------------------------------------------------------- episode selection
+episode:
+  window_sec: 12.0            # the replaced pedestrian's travel time (start -> goal)
+  # Robot's time limit = timeout_factor x window_sec (1.6 x 12 s = 19.2 s). Episodes must have
+  # that much recording after the start, so every robot gets the same time. 2.0 would drop
+  # 12 of the 24 held-back univ episodes (they sit at the end of the recordings); 1.6 drops 4.
+  timeout_factor: 1.6
+  history_sec: 2.8            # history needed before t0 (8 observations)
+  min_displacement: 3.0       # [m] the replaced pedestrian must move at least this far
+  neighbor_radius: 5.0        # [m]
+  min_neighbors: 3            # people within neighbor_radius at some point in the window
+  # Group walkers are not used as the replaced pedestrian. Project-specific rule (there is no standard definition):
+  # two people are companions if they are both present for >= companion_min_frames frames
+  # and within companion_dist of each other in >= companion_frac of those frames.
+  exclude_groups: true
+  companion_min_frames: 8     # 8 frames = 3.2 s
+  companion_dist: 1.0         # [m]
+  companion_frac: 0.7
+  max_episodes: 50            # per scene
+  manifest_dir: results/crowd_nav/episodes   # episode manifest JSON (utils/manifest.py)
+  index: 0                    # which selected episode to show first
+
+# ---------------------------------------------------------------- controller
+# The robot always moves through the planner's model (robot_config.yaml): the controller gives
+# (v, omega), the sim applies the acceleration and speed limits, then one unicycle step.
+# The episode ends at the goal (end_reason "goal") or at the time limit, episode.timeout_factor x
+# the pedestrian's recorded time ("timeout"). "data_end" should not occur (selection checks it).
+controller:
+  type: straight              # straight | mppi (close_loop.py)
+  straight:                   # constant (vx, 0): the robot starts facing the goal, so it drives
+    vx: 0.7                   # straight at it, ignoring people [m/s] (median human speed 0.66)
+
+# ---------------------------------------------------------------- predictor
+predictor:
+  type: cv                    # cv | tpp | none   (--predictor overrides)
+  sigma_w: 0.3                # cv: Sigma_w = sigma_w^2 * I; cov_k = Sigma_w (1 + k dt^2) (DRA-MPPI paper, eqs. 20-22)
+  tpp_checkpoint: univ_base   # tpp: reads <tpp.out_dir>/<scene>__<tpp_checkpoint>.npz (precomputed)
+  fallback_sigma_rate: 0.65   # [m/s] people seen once (both modes): stand still, per-axis std = rate * tau
+                              # (fit: RMS displacement / tau of 734 first sightings in univ = 0.63-0.67)
+
+# ---------------------------------------------------------------- visualization
+viz:
+  mode: interactive           # interactive | headless
+  # Keys (interactive):  n / right arrow = next step   space = play / pause
+  #                      e = next episode   r = restart episode   q = quit
+  autoplay: false             # start playing instead of waiting for "n"
+  play_interval: 0.05         # [s] pause between steps while playing
+  view_margin: 4.0            # [m] around the episode's start, goal and robot path
+  history_tail_sec: 2.0       # gray tail behind each pedestrian
+  show_plan_radius: true      # dashed outline at the planning radius (filled body = eval radius)
+  show_predictions: true
+  pred_radius: 5.0            # [m] draw predictions only for people this close to the robot
+  show_pred_ellipses: true    # covariance ellipses on the predicted paths
+  show_human_path: true       # the replaced pedestrian's recorded path (dashed green)
+  pred_sigma_scale: 2.0       # covariance ellipses drawn at this many std devs
+  pred_every: 10              # draw ellipses every n-th predicted step (10 -> at 2 s and 4 s)
+  headless_out: results/crowd_nav/frames   # PNGs written here in headless mode
+  headless_every: 5           # save every n-th step in headless mode

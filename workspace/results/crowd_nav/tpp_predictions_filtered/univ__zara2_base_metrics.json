@@ -1,0 +1,41 @@
+{
+  "metrics": [
+    {
+      "scene": "univ",
+      "checkpoint": "zara2_base",
+      "set": "seen",
+      "episodes": 154,
+      "samples": 136016,
+      "changed_samples": 128029,
+      "ade": 0.5518633723258972,
+      "fde": 1.1804277896881104,
+      "nll": 0.7626230716705322,
+      "in95": 0.8918062448501587,
+      "cv_ade": 0.5309648513793945,
+      "cv_fde": 1.179439902305603
+    },
+    {
+      "scene": "univ",
+      "checkpoint": "zara2_base",
+      "set": "heldout",
+      "episodes": 20,
+      "samples": 11159,
+      "changed_samples": 10482,
+      "ade": 0.4738026261329651,
+      "fde": 0.9953016042709351,
+      "nll": 0.4923076629638672,
+      "in95": 0.919519305229187,
+      "cv_ade": 0.456137478351593,
+      "cv_fde": 1.000296711921692
+    }
+  ],
+  "checks": {
+    "batch_independence_max_abs_diff_m": 0.0002465248107910156,
+    "batch_independence_items": 2048,
+    "changed_rows_not_one_fewer_neighbour": 0
+  },
+  "rows": 488845,
+  "changed_rows": 330389,
+  "visible": 497888,
+  "scored_episodes": 195
+}
